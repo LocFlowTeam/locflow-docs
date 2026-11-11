@@ -70,7 +70,7 @@ Deixou domingo desligado? A operação entende que não há entrega/retirada nes
 
 ### Onde o horário comercial aparece
 
-O grande efeito está **dentro do orçamento**. Ao escolher a janela de uma entrega ou retirada, surge a opção **Horário Comercial** já preenchida com a faixa daquele dia da semana — por exemplo *Horário Comercial (08:00–18:00)*. Se a data cair num dia que você deixou **fechado**, essa opção aparece desabilitada como *Fora do Horário Comercial*: é o sistema te avisando que ali não tem expediente. Veja como a janela funciona em [Movimentos, janelas e galpão de origem](../orcamentos/movimentos-e-janelas.md).
+O grande efeito está **dentro do orçamento**. Ao escolher a janela de uma entrega ou retirada, surge a opção **Horário Comercial** já preenchida com a faixa daquele dia da semana — por exemplo *Horário Comercial (08:00–18:00)*. Se a data cair num dia que você deixou **fechado**, essa opção aparece desabilitada como *Fora do Horário Comercial*: é o sistema te avisando que ali não tem expediente. Veja como a janela funciona em [Movimentos e janelas](../orcamentos/movimentos-e-janelas.md).
 
 ## Períodos do dia {#periodos-do-dia}
 
@@ -127,7 +127,7 @@ Como nos períodos do dia, a época precisa estar cadastrada aqui para virar op�
 
 ## Próximo passo
 
-* Veja como horário comercial e períodos viram janela em [Movimentos, janelas e galpão de origem](../orcamentos/movimentos-e-janelas.md).
+* Veja como horário comercial e períodos viram janela em [Movimentos e janelas](../orcamentos/movimentos-e-janelas.md).
 * Use períodos e épocas para variar o frete em [Motor de Frete: como calcula](motor-de-frete.md).
 * Defina quem pode editar cada configuração em [Colaboradores e acessos](colaboradores-e-acessos.md).
 * Em dúvida com um termo? Consulte o [Glossário](../primeiros-passos/glossario.md).

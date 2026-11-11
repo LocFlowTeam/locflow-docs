@@ -100,5 +100,5 @@ Para te avisar **o quanto antes** — geralmente é sinal de uma **data errada**
 ## Próximo passo
 
 * [Planejando o roteiro](planejando-o-roteiro.md) — montar a rota passo a passo.
-* [Movimentos, janelas e galpão de origem](../orcamentos/movimentos-e-janelas.md) — de onde vêm as janelas de horário de cada parada.
+* [Movimentos e janelas](../orcamentos/movimentos-e-janelas.md) — de onde vêm as janelas de horário de cada parada.
 * [Visão geral da logística](visao-geral.md) — onde o roteiro se encaixa no todo da operação.

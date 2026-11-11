@@ -297,7 +297,7 @@ Na prática: você edita à vontade em **rascunho**, simula, e só quando **publ
 ## Próximo passo {#proximo-passo}
 
 - Veja onde o resultado aparece no orçamento em [Valores: acréscimos, frete e descontos](../orcamentos/valores.md).
-- Entenda os movimentos que geram as viagens em [Movimentos, janelas e galpão de origem](../orcamentos/movimentos-e-janelas.md).
+- Entenda os movimentos que geram as viagens em [Movimentos e janelas](../orcamentos/movimentos-e-janelas.md).
 - Ligue o motor junto dos outros em [Motores operacionais](motores-operacionais.md).
 - Dê um motor a cada fornecedor de frete em [Motor de Frete por detentor](motor-de-frete-detentor.md).
 - Cadastre épocas e períodos do dia para os gatilhos temporais em [Horários e sazonalidades](horarios-e-sazonalidades.md).

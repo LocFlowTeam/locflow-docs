@@ -278,6 +278,6 @@ Bloqueio   →  sexta 07:00  ..  segunda, fim do dia   (−60 min de equipe / +0
 
 - Configure a sua política e as folgas em [Motores operacionais](../configuracoes/motores-operacionais.md#motor-de-estoque).
 - Veja como o bloqueio afeta o que você pode prometer em [Galpões e disponibilidade](../estoque/galpoes-e-disponibilidade.md).
-- Entenda de onde saem as datas da operação em [Movimentos, janelas e galpão de origem](movimentos-e-janelas.md).
+- Entenda de onde saem as datas da operação em [Movimentos e janelas](movimentos-e-janelas.md).
 - Monte uma proposta do início ao fim em [Criando um orçamento](criando-um-orcamento.md).
 - Entenda as duas modalidades em [Locação e venda](../conceitos/locacao-e-venda.md).

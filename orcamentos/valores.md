@@ -73,7 +73,7 @@ Se você configurou uma **taxa de serviço** padrão no [Motor de Orçamento](..
 O **frete** é o valor do transporte. No LocFlow ele não é um número solto: ele nasce dos **movimentos** da operação — a **entrega** (levar até o cliente) e, na locação, a **retirada** (buscar de volta). Cada movimento tem a sua origem (o galpão) e o seu destino, e o frete soma o que custa percorrer esses caminhos.
 
 {% hint style="info" %}
-**O frete mora na etapa "Movimentos", não em "Valores".** Ele é a **etapa ③** do cartão de movimentos, logo depois de ① *Trajeto e horários* e ② *Cargas e viagens* — assim você vê o preço mudar na mesma tela em que mexe nas viagens. Quando o cliente **retira e devolve no galpão**, não há viagem nenhuma e as etapas ② e ③ simplesmente não aparecem. Veja [Movimentos, janelas e galpão de origem](movimentos-e-janelas.md).
+**O frete mora na etapa "Movimentos", não em "Valores".** Ele é a **etapa ③** do cartão de movimentos, logo depois de ① *Trajeto e horários* e ② *Cargas e viagens* — assim você vê o preço mudar na mesma tela em que mexe nas viagens. Quando o cliente **retira e devolve no galpão**, não há viagem nenhuma e as etapas ② e ③ simplesmente não aparecem. Veja [Movimentos e janelas](movimentos-e-janelas.md).
 {% endhint %}
 
 ### Cobrar frete {#cobrar-frete}

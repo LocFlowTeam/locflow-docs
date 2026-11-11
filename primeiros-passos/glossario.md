@@ -41,11 +41,12 @@ Os termos que você vê pelo sistema, explicados em uma linha. Bateu dúvida em 
 | **Movimento logístico** | Cada deslocamento dos seus itens: a **entrega** (saída) e, na locação, a **retirada** (retorno). |
 | **Forma de operação** | Como sua locadora opera: **Só balcão** (cliente retira/devolve no galpão), **Só rota** (equipe entrega/retira) ou **Mista**. Define o padrão dos movimentos no orçamento e oculta do menu o que você não usa — sem bloquear (a exceção abre em "Operação avançada"). Configurada no [Motor de Logística](../configuracoes/motores-operacionais.md#motor-de-logistica). |
 | **Janela** | A data + a faixa de horário em que um movimento deve acontecer. |
-| **Galpão de origem** | De onde a carga **sai** para aquele movimento — o LocFlow ranqueia seus galpões por proximidade do destino. |
-| **Raio (máximo) de atendimento** | A distância máxima, a partir do galpão, que ele cobre; um destino fora do raio fica indisponível para aquele galpão. |
+| **Galpões da rota** | De onde um roteiro **sai**, onde ele **carrega** e onde **descarrega** na volta. É o roteiro — não o orçamento — que diz de qual galpão o material sai. Veja [Galpões da rota](../logistica/galpoes-da-rota.md). |
+| **Prometido sem galpão** | O material que a empresa já prometeu a pedidos ganhos que ainda não têm roteiro. Está no reservado da visão **Empresa**, mas ainda não saiu de nenhum galpão em particular. Veja [Estoque por galpão](../estoque/estoque-por-galpao.md#prometido-sem-galpao). |
+| **Raio (máximo) de atendimento** | A distância máxima, a partir do galpão, que ele cobre. Quando o galpão **confere o raio** de entrega, o estoque dele só conta para os pedidos cujo endereço fica dentro desse raio. Veja [O pedido não escolhe galpão](../orcamentos/pedido-sem-galpao.md#a-promessa). |
 | **Intervalo mínimo logístico** | O tempo de folga que sua operação precisa entre os movimentos; o LocFlow recua o início da janela por ele e avisa quando a janela fica apertada. |
 
-→ Detalhes em [Movimentos, janelas e galpão de origem](../orcamentos/movimentos-e-janelas.md).
+→ Detalhes em [Movimentos e janelas](../orcamentos/movimentos-e-janelas.md).
 
 ## Duração e bloqueio (locação) {#duracao-bloqueio}
 

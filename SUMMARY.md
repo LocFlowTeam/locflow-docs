@@ -63,7 +63,8 @@
 ## Orçamentos
 
 * [Criando um orçamento](orcamentos/criando-um-orcamento.md)
-* [Movimentos, janelas e galpão de origem](orcamentos/movimentos-e-janelas.md)
+* [Movimentos e janelas](orcamentos/movimentos-e-janelas.md)
+  * [O pedido não escolhe galpão](orcamentos/pedido-sem-galpao.md)
 * [Endereços e endereços salvos](orcamentos/enderecos.md)
 * [Valores: acréscimos, frete e descontos](orcamentos/valores.md)
 * [Duração, cobrança e bloqueio de uso](orcamentos/duracao-e-bloqueio.md)
