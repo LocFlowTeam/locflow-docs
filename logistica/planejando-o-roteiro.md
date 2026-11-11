@@ -110,12 +110,21 @@ Definir a classe ou a especificação ajuda no passo seguinte: o app consegue av
 
 No mapa, cada pino é um **movimento** (uma entrega ou uma retirada) esperando para ser roteirizado. Aqui você escolhe **quais** vão nesta viagem:
 
-* **Toque nos pinos** para adicionar paradas à rota. O **primeiro** movimento define o **galpão de origem**; os demais precisam sair do mesmo galpão.
+* **Toque nos pinos** para adicionar paradas à rota. Os movimentos podem ser de galpões diferentes: de onde a rota sai você escolhe no bloco **[Galpões da rota](#galpoes-da-rota)**, neste mesmo momento.
 * Use o **filtro de data** (Hoje, Amanhã, 7 dias, Período ou Tudo) para ver no mapa só o que cai no dia que você está planejando.
-* Use o **laço** para cercar uma área no mapa e adicionar de uma vez todos os movimentos ali dentro. Só entram movimentos do mesmo galpão de origem.
+* Use o **laço** para cercar uma área no mapa e adicionar de uma vez todos os movimentos ali dentro.
 * Pontos no mesmo endereço aparecem agrupados — toque para adicionar ou remover cada um.
 
 No topo deste momento fica o painel **"a carga cabe?"** (veja [mais abaixo](#a-carga-cabe-no-veiculo)). Cada movimento selecionado vira um **card** com o orçamento, o endereço e a sua **carga**. A carga aparece resumida (ex.: *"7 itens"*), e ao tocar na **setinha** o card **expande o detalhe item a item** — produto/kit, miniatura e quantidade. Você também vê a carga no **detalhe do movimento** (ao tocar/passar o mouse no pino) **antes** de incluí-lo.
+
+#### Galpões da rota {#galpoes-da-rota}
+
+O pedido não diz de qual galpão sai — quem diz é o roteiro. No bloco **Galpões da rota** você escolhe:
+
+* a **SAÍDA** — o galpão de onde a equipe parte e para onde volta (**Escolher** ou **Trocar**), e, se precisar, outros galpões em **Carregar em outro galpão**, na ordem em que a equipe passa por eles;
+* a **CHEGADA** — onde a equipe descarrega o que recolheu antes de voltar (**Descarregar em outro galpão**). Sem nada escolhido, ela descarrega no galpão de onde partiu.
+
+Ao salvar, o LocFlow confere se esses galpões têm o material e reparte a carga entre eles. Se faltar, o planejamento diz o que e sugere o galpão que resolve. Com uma empresa de um galpão só, o bloco nem aparece. Tudo isso, em detalhe, em [Galpões da rota](galpoes-da-rota.md).
 
 Quando a carga estiver montada, toque em **Ordenar a rota** para avançar.
 
@@ -133,7 +142,7 @@ A rota aparece como uma **linha do tempo**, no jeito de um app de mapas: começa
 Com base nisso, a linha do tempo projeta a carga **planejada**: a **carga de saída** no galpão (tudo que será entregue), o **saldo a bordo após** cada parada e a **carga de retorno** no fim. Esses números são uma **estimativa do planejamento** (por isso o rótulo *planejado*) — o saldo **real** é o que a execução registra parada a parada.
 
 {% hint style="info" %}
-**Um roteiro pode passar em mais de um galpão.** Ele tem um **galpão-base** (de onde a equipe sai e para onde volta) e pode ter **galpões de apoio** no caminho, para completar a carga. A regra é: **todo galpão de que um movimento precisa tem de estar na rota** (base + apoios). Se faltar, o app diz qual — *"O movimento precisa do galpão X, que não está na rota do roteiro"* — e basta **acrescentar o galpão à rota**, sem quebrar o roteiro em dois. Entenda como o sistema escolhe as origens em [Movimentos, janelas e galpão de origem](../orcamentos/movimentos-e-janelas.md#varios-galpoes).
+**Um roteiro pode passar em mais de um galpão.** Ele parte de um galpão (para onde volta no fim), pode carregar em outros antes dos clientes e descarregar em outro na volta. Na linha do tempo, cada galpão aparece com o que a equipe faz ali — **"Carrega N"** ou **"Descarrega N"**. Veja [Galpões da rota](galpoes-da-rota.md).
 {% endhint %}
 
 #### Endereços sem localização no mapa
@@ -176,7 +185,7 @@ Se alguma parada **não couber** no tempo, nas janelas ou na **capacidade** do v
 Por usar o mapa real, ela **consome créditos** — o app sempre mostra **quanto pode custar** e pede sua confirmação antes de cobrar.
 
 {% hint style="warning" %}
-A otimização inteligente **cobra por parada**. Antes de confirmar, o app exibe "Esta ação usa até N crédito(s)" e o seu saldo atual. Você só paga depois de confirmar.
+A otimização inteligente **cobra por parada**. Antes de confirmar, o app exibe "Esta ação usa até N crédito(s)" e o seu saldo atual. Você só paga depois de confirmar. Com **3 galpões diferentes ou mais** na rota, a estimativa mostra também as **passagens pelos galpões** — 1 crédito cada; veja [Otimizar a ordem dos galpões](galpoes-da-rota.md#otimizar).
 {% endhint %}
 
 {% hint style="success" %}

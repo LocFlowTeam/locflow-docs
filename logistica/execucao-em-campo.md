@@ -96,9 +96,13 @@ Quando um veículo é selecionado, o app verifica a **vistoria**:
 
 Na revisão final, o motorista toca em **Concluir preparo** — e a rota está pronta para sair.
 
-### Sair do galpão
+### Sair do galpão {#sair-do-galpao}
 
 Pronto para partir, o app mostra a **carga a carregar** (o consolidado das entregas da rota) para a equipe conferir item a item, e o botão **Registrar saída do galpão**. Ao registrar a saída, os movimentos passam a ficar **em trânsito**.
+
+{% hint style="info" %}
+**Rota com mais de um galpão.** Quando o roteiro carrega em vários galpões, o galpão de partida mostra só o que sai dali (**Registrar carga em {galpão}**), e cada outro galpão de carga toma a tela na vez dele, antes dos clientes, com **Confirmar carga e sair**. Veja [Carga e descarga nos galpões](carga-e-descarga-nos-galpoes.md).
+{% endhint %}
 
 {% hint style="warning" %}
 A saída usa o GPS. Se você registrar **longe do galpão** (fora do raio) ou com localização simulada, o app pede para **confirmar o motivo** antes de prosseguir — fica no histórico da operação.
@@ -234,6 +238,8 @@ E o melhor: **ninguém precisa criar nada na mão depois**. Ao pular, o LocFlow 
 ### Voltar ao galpão
 
 Cumpridas as paradas, o app conduz o **retorno ao galpão**, mostrando a **carga de retorno** (o que volta — itens não entregues ou retirados de locação). Registrada a volta, a execução está **concluída**.
+
+Quando o roteiro foi planejado com os galpões da rota e volta com material a bordo, a última parada é a **descarga**: confira o que voltou e toque em **Confirmar descarga e concluir** — o mesmo toque registra a descarga e o retorno. Se o roteiro descarrega em outro galpão antes, o app leva a equipe até lá primeiro. Veja [Carga e descarga nos galpões](carga-e-descarga-nos-galpoes.md#de-volta).
 
 ## Por porte: do simples ao escalável
 
