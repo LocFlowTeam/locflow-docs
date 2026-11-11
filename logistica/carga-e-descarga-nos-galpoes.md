@@ -38,7 +38,7 @@ Quando todo o material está nos outros galpões, a partida mostra **"Nada a car
 
 Quando chega a vez de um galpão de carga — sempre **antes** do próximo cliente que depende dele —, ele toma a tela: **"Carregar em {galpão}"**, com *"Parte do material deste roteiro sai daqui. Confira o que está subindo no veículo — o estoque deste galpão é baixado pelo que você registrar."*
 
-1. Ao chegar, toque em **Cheguei** (opcional — registra a hora da chegada). O celular guarda esse toque até o roteiro terminar: se o aplicativo fechar, ao reabrir ele não pede de novo.
+1. Ao chegar, toque em **Cheguei** (opcional — registra a hora da chegada). O celular guarda esse toque até a sua saída daquele galpão ser registrada (por **Confirmar carga e sair** ou por **Continuar sem carregar aqui**) ou até o roteiro terminar: se o aplicativo fechar antes, ao reabrir ele não pede de novo.
 2. Confira os itens e ajuste as quantidades, se preciso.
 3. Toque em **Confirmar carga e sair**.
 
@@ -79,7 +79,7 @@ Cada item mostra **"A bordo: N"**. Confira e toque em **Confirmar descarga e sai
 
 ## Onde a viagem termina {#de-volta}
 
-A viagem da equipe termina no **último galpão de chegada** do roteiro. Sem nenhum escolhido, é o galpão de partida, como sempre. É para lá que a tela do retorno leva a equipe (**"Volte ao {galpão}"**), é ali que a localização do retorno é conferida e é ali que acontece a última parada, a descarga:
+A viagem da equipe termina no **último galpão de chegada** do roteiro. Sem nenhum escolhido, é o galpão de partida, como sempre. Se a descarga nesse galpão ficar no meio da rota, com clientes depois dela, ela é uma parada do caminho, e a viagem termina no galpão de partida. É para lá que a tela do retorno leva a equipe (**"Volte ao {galpão}"**), é ali que a localização do retorno é conferida e é ali que acontece a última parada, a descarga:
 
 > Última parada: desça o que voltou no veículo. Confira cada item — o que ficar sem registro também é lançado neste galpão, como não conferido pela equipe.
 
@@ -90,18 +90,22 @@ Toque em **Confirmar descarga e concluir**. O mesmo toque registra a **descarga*
 {% endhint %}
 
 {% hint style="info" %}
+**Voltaram para o galpão de partida?** O cartão avisa: *"Voltaram para {galpão}? A descarga fica lá — o app confere pelo GPS ao confirmar."* Se a localização mostrar que vocês estão mais perto do galpão de partida, a descarga e o retorno ficam nele, e aparece *"Descarga em {galpão}. Roteiro concluído."* O que não foi contado desce no mesmo galpão: o caminhão nunca fica dividido entre dois.
+{% endhint %}
+
+{% hint style="info" %}
 **Descarregou, mas o retorno não passou?** Aparece *"Descarga registrada — Confirme a chegada ao galpão para concluir o roteiro."* É só registrar a chegada para fechar a viagem.
 {% endhint %}
 
-Se você tocar em **Continuar sem descarregar aqui**, o aplicativo vai para a tela **"Volte ao {galpão}"**, com **Cheguei ao galpão**. Ao concluir, **o que voltou no veículo é considerado descarregado nesse galpão**, marcado como não conferido pela equipe. Depois, no registro da viagem ("Como foi registrado"), fica escrito: *"A equipe não registrou a descarga em {galpão}. O que voltou no veículo foi considerado descarregado ali."*
+Se você tocar em **Continuar sem descarregar aqui**, o aplicativo vai para a tela **"Volte ao {galpão}"**, com **Cheguei ao galpão**. Ao concluir, **o que voltou no veículo é considerado descarregado no galpão onde vocês estão** (entre esse galpão e o de partida, o mais perto pela localização; sem localização, o de partida), marcado como não conferido pela equipe. Depois, no registro da viagem ("Como foi registrado"), fica escrito: *"A equipe não registrou a descarga em {galpão}. O que voltou no veículo foi considerado descarregado ali."*
 
 {% hint style="info" %}
-**Quem ainda usa o aplicativo antigo** não vê os galpões de chegada e volta ao galpão de partida. A chegada ali continua aceita, sem pedir justificativa — e, nesse caso, o que voltou no veículo é considerado descarregado no galpão de partida, que é onde ele está.
+**Quem ainda usa o aplicativo antigo** não vê os galpões de chegada e volta ao galpão de partida. A chegada ali continua aceita — e o que voltou no veículo é considerado descarregado no galpão onde a equipe está, o mais perto pela localização (sem localização, o galpão de partida).
 {% endhint %}
 
 ## A conferência abre onde o material desceu {#conferencia}
 
-Com a [conferência na devolução](conferencia.md) ligada, o material recolhido **não volta direto para a prateleira**: ele espera a conferência **no galpão onde foi descarregado**. A tela da descarga avisa: *"… o que foi recolhido entra na conferência do retorno deste galpão e só volta ao estoque quando ela for concluída; o que não foi entregue volta ao estoque pelo que você registrar."* Só a sobra de entrega — o que saiu e não foi entregue — volta direto. Na fila de conferência, o nome do galpão aparece no cabeçalho de cada retorno e, quando você tem mais de um galpão, numa coluna **Galpão**. Quem confere num galpão vê o que desceu ali.
+Com a [conferência na devolução](conferencia.md) ligada, o material recolhido **não volta direto para a prateleira**: ele espera a conferência **no galpão onde foi descarregado**. A tela da descarga avisa: *"… o que foi recolhido entra na conferência do retorno deste galpão e só volta ao estoque quando ela for concluída; o que não foi entregue volta ao estoque pelo que você registrar."* A frase segue a regra que cada pedido tinha quando saiu, e não a configuração de hoje: com pedidos de regras diferentes no mesmo roteiro, ela diz que *"parte do que foi recolhido entra na conferência"*. Só a sobra de entrega — o que saiu e não foi entregue — volta direto. Na fila de conferência, o nome do galpão aparece no cabeçalho de cada retorno e, quando você tem mais de um galpão, numa coluna **Galpão**. Quem confere num galpão vê o que desceu ali.
 
 ## Sem sinal no galpão {#sem-sinal}
 

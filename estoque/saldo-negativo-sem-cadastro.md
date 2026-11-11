@@ -51,9 +51,9 @@ O retorno desse mesmo material — a conferência do que voltou — também pass
 
 É a mesma frase com que o servidor recusa, caso o pedido chegue a ser enviado.
 
-Em **Dar baixa** e **Registrar avaria** abertas pelo menu, o produto nessa situação **aparece** na lista **"Qual item?"** — apagado, no fim da lista e sem poder ser escolhido —, com a mesma frase embaixo. Assim você não fica procurando um item que não aparece: ele está ali, e a tela diz por que não dá para lançar a saída. Um estoque **com** registro e zerado continua fora da lista, porque não há o que baixar.
+Em **Dar baixa** e **Registrar avaria** abertas pelo menu, o produto nessa situação **aparece** na lista **"Qual item?"** — apagado, no fim da lista, com **"?"** e **"sem cadastro"** no lugar do número, e sem poder ser escolhido —, com a mesma frase embaixo. Assim você não fica procurando um item que não aparece: ele está ali, e a tela diz por que não dá para lançar a saída. Um estoque **com** registro e zerado continua fora da lista, porque não há o que baixar.
 
-**Na contagem de vários itens de uma vez**, os estoques sem cadastro ficam de fora — sem uma entrada registrada, não há número para conferir. A folha avisa quais ficaram de fora, por exemplo: *"1 lote sem cadastro ficou de fora (Banqueta) — sem uma entrada registrada, não há número para conferir. Conte-o pela ficha do item."* Faça a contagem deles pela ficha do item.
+**Na contagem de vários itens de uma vez**, os estoques sem cadastro ficam de fora — sem uma entrada registrada, não há número para conferir. A folha avisa quais ficaram de fora, por exemplo: *"1 lote sem cadastro ficou de fora (Banqueta no galpão Sul) — sem uma entrada registrada, não há número para conferir. Conte-o pela ficha do item."* Faça a contagem deles pela ficha do item.
 
 {% hint style="info" %}
 **E o ajuste?** O ajuste é a **contagem**: você diz quantas unidades contou, e o sistema grava a diferença. Ela nunca deixa o saldo abaixo de zero — e, de quebra, **registra** o produto naquele local.
@@ -97,7 +97,7 @@ Ele vem **ligado** e pode ser desligado como qualquer outro aviso — veja [Cent
 3. Pronto: o saldo passa a valer, e o produto deixa de ser "sem cadastro" naquele local.
 
 {% hint style="warning" %}
-**Com o saldo já negativo, prefira a contagem à entrada.** A contagem diz o número certo de uma vez. Uma **entrada** soma ao saldo que está lá: com −5, registrar a entrada de 10 cadeiras deixa 5, não 10. A ficha do item avisa isso antes do toque em **Registrar entrada**: *"Saiu mais do que havia registro: o saldo aqui está em −5. Uma entrada soma a esse saldo (10 que entram deixam 5). Para registrar quanto há de fato, faça uma contagem."*
+**Com o saldo já negativo, prefira a contagem à entrada.** A contagem diz o número certo de uma vez. Uma **entrada** soma ao saldo que está lá: com −5, registrar a entrada de 10 cadeiras deixa 5, não 10. A ficha do item avisa isso antes do toque em **Registrar entrada**: *"Saiu mais do que havia registro: o saldo aqui está em −5. Uma entrada soma a esse saldo (10 que entram deixam 5). Para registrar quanto há de fato, faça uma contagem."* O aviso vale para cada estoque — também quando o produto tem cadastro em outro galpão, como a Cadeira do exemplo, cadastrada no Norte e em −5 no Sul —, e se repete ao tocar no estoque e na prévia da entrada: *"O saldo deste estoque está em −5 (saiu mais do que havia registro): a entrada soma, e ele fica em 5."*
 {% endhint %}
 
 Se o produto **está registrado** no galpão e mesmo assim ficou abaixo de zero, o painel avisa na faixa da [previsão pelos roteiros](estoque-por-galpao.md#faixa): *"… já estão com o saldo abaixo de zero aqui: saiu mais do que o sistema tinha. Vale conferir a contagem."* O caminho é o mesmo: contar.

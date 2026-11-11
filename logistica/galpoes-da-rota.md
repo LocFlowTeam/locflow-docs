@@ -40,7 +40,7 @@ A seção **CHEGADA** diz onde desce o que a equipe recolheu dos clientes. Sem n
 
 Para descarregar em outro lugar, toque em **Descarregar em outro galpão**. Um mesmo galpão pode estar **nas duas listas** — a equipe carrega ali na ida e descarrega ali na volta. Cada passagem conta como uma parada.
 
-**A viagem termina no último galpão de chegada.** É para lá que o aplicativo leva a equipe no fim, é ali que ela confirma o retorno e é ali que desce o que voltou dos clientes — inclusive o que ninguém registrou. Na linha do tempo, esse galpão mostra o **"Descarrega N"** da volta; o galpão de partida continua no fim, sem descarga, porque a distância, o tempo e o preço da rota contam a volta do veículo até ele. Veja [Carga e descarga nos galpões](carga-e-descarga-nos-galpoes.md#de-volta).
+**A viagem termina no último galpão de chegada.** É para lá que o aplicativo leva a equipe no fim, é ali que ela confirma o retorno e é ali que desce o que voltou dos clientes — inclusive o que ninguém registrou. Se você puser a descarga no meio da rota, com clientes depois dela, a viagem termina no galpão de partida: a descarga do meio mostra o que desce ali, e o retorno fica no galpão de partida. Na linha do tempo, esse galpão mostra o **"Descarrega N"** da volta; o galpão de partida continua no fim, sem descarga, porque a distância, o tempo e o preço da rota contam a volta do veículo até ele. Veja [Carga e descarga nos galpões](carga-e-descarga-nos-galpoes.md#de-volta).
 
 ## A carga de cada galpão {#a-carga-de-cada-galpao}
 

@@ -122,7 +122,7 @@ No topo deste momento fica o painel **"a carga cabe?"** (veja [mais abaixo](#a-c
 O pedido não diz de qual galpão sai — quem diz é o roteiro. No bloco **Galpões da rota** você escolhe:
 
 * a **SAÍDA** — o galpão de onde a equipe parte (**Escolher** ou **Trocar**), e, se precisar, outros galpões em **Carregar em outro galpão**, na ordem em que a equipe passa por eles;
-* a **CHEGADA** — onde a equipe descarrega o que recolheu (**Descarregar em outro galpão**). A viagem da equipe termina no último galpão de chegada; sem nada escolhido, ela descarrega e termina no galpão de onde partiu.
+* a **CHEGADA** — onde a equipe descarrega o que recolheu (**Descarregar em outro galpão**). A viagem da equipe termina no último galpão de chegada (ou no galpão de partida, se a descarga ficar no meio da rota, com clientes depois); sem nada escolhido, ela descarrega e termina no galpão de onde partiu.
 
 Ao salvar, o LocFlow confere se esses galpões têm o material e reparte a carga entre eles. Se faltar, o planejamento diz o que e sugere o galpão que resolve. Com uma empresa de um galpão só, o bloco nem aparece. Tudo isso, em detalhe, em [Galpões da rota](galpoes-da-rota.md).
 
