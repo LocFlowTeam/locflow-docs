@@ -116,6 +116,8 @@ Esse motor tem uma página dedicada, porque ele se cruza com a forma como você 
 
 Aqui também ficam as **regras de disponibilidade da casa** — a chave "Bloquear orçamento sem estoque", o teto de overbooking e o termo de responsabilidade. Veja [Galpões e disponibilidade](../estoque/galpoes-e-disponibilidade.md#bloquear-ou-permitir-orcamento-sem-estoque).
 
+Na mesma seção, **"Cobertura de entrega dos galpões"** mostra quantos galpões conferem o raio (ex.: *"2 de 3 galpões conferem o raio"*) e diz quando vale o estoque da empresa inteira: só quando **nenhum** galpão confere. Quando uns conferem e outros não, aparece também **"Locais que contam nas entregas"** — **Todos os locais** (padrão) ou **Só os galpões que conferem o raio e alcançam o endereço**. Veja [O pedido não escolhe galpão](../orcamentos/pedido-sem-galpao.md#quem-nao-confere-o-raio).
+
 ### Motor de Logística {#motor-de-logistica}
 
 Define as **regras de entrega, retirada e provas**. Tem quatro blocos:

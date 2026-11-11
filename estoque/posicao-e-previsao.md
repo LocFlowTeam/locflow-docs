@@ -24,7 +24,18 @@ Na Posição você vê, por galpão, um **card de cada produto** com a **foto** 
 ### Produto "sem estoque cadastrado" {#sem-cadastro}
 
 {% hint style="warning" %}
-Se um item nunca teve uma entrada registrada, o número que aparece não é confiável — o sistema não sabe quantos você realmente tem. O card fica em âmbar e leva você direto a **cadastrar a entrada** daquele produto. Enquanto não cadastrar, trate o valor como indefinido.
+Se um item nunca teve uma entrada registrada, o número que aparece não é confiável — o sistema não sabe quantos você realmente tem. No painel, o lugar do número mostra **"?"**, com o selo **sem cadastro**; na ficha do item, o selo é **Sem entrada**, com o atalho **Registrar entrada**. Enquanto não registrar, trate o valor como indefinido.
+{% endhint %}
+
+Uma **entrada** ou uma **contagem** registra o produto naquele local. Até lá:
+
+* as saídas que o **próprio pedido** faz — a entrega, a carga do roteiro, a venda — são registradas mesmo assim, e o saldo daquele local pode ficar **negativo**;
+* as saídas lançadas **à mão** (dar baixa, avaria, saída, envio para reparo) são recusadas, com a explicação: *"Este produto ainda não tem estoque registrado neste local. Registre a entrada ou faça uma contagem antes de lançar esta saída."*
+
+Por que é assim, o aviso no sino quando outro galpão do pedido conhece o produto e como acertar o saldo: veja [Saldo negativo sem cadastro](saldo-negativo-sem-cadastro.md).
+
+{% hint style="info" %}
+**Com mais de um galpão**, o painel mostra a empresa inteira (**Empresa**) ou um galpão de cada vez — e, no galpão, o que ele vai ter depois dos roteiros em aberto. Veja [Estoque por galpão e previsão pelos roteiros](estoque-por-galpao.md).
 {% endhint %}
 
 A Posição **não** é o mesmo que a disponibilidade avaliada na criação do orçamento. Lá, o LocFlow olha a **janela de bloqueio** do evento e desconta o que outros pedidos já reservaram — veja [Galpões e disponibilidade](galpoes-e-disponibilidade.md).

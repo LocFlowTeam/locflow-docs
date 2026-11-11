@@ -110,7 +110,10 @@
 ## Estoque
 
 * [Galpões e disponibilidade](estoque/galpoes-e-disponibilidade.md)
+* [Estoque por galpão e previsão pelos roteiros](estoque/estoque-por-galpao.md)
+  * [As fichas do galpão e do item](estoque/fichas-do-galpao-e-do-item.md)
 * [Posição e previsão de estoque](estoque/posicao-e-previsao.md)
+  * [Saldo negativo sem cadastro](estoque/saldo-negativo-sem-cadastro.md)
 * [Operar vários itens de uma vez](estoque/operar-varios-itens.md)
 * [Manutenção: o desfecho do reparo](estoque/manutencao.md)
 

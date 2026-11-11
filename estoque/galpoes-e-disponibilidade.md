@@ -14,7 +14,8 @@ O cadastro é guiado e simples:
 - **Nome** — como sua equipe chama o galpão (ex.: "Galpão Nordeste").
 - **Localização** — informe o CEP e o LocFlow completa o endereço; você confirma ou ajusta o pino no mapa.
 - **Tipo de local** — Comercial, Industrial ou Rural.
-- **Raio máximo de atendimento** — a distância máxima, a partir do galpão, para as entregas (ex.: 1,2 km). É a cobertura daquela base.
+- **Raio máximo de atendimento** — a distância máxima, a partir do galpão, para as entregas (ex.: 1,2 km).
+- **Cobertura** — o interruptor **"Sempre avaliar cobertura de entrega nos orçamentos"**, que já vem ligado. Com ele, o estoque deste galpão só conta nos orçamentos para entregas dentro do raio. Veja [abaixo](#cobertura-de-entrega).
 - **Fuso horário** — preenchido automaticamente pelas coordenadas do endereço.
 
 {% hint style="info" %}
@@ -28,6 +29,23 @@ O endereço vira a **origem das rotas** e o raio define até onde você atende. 
 {% hint style="success" %}
 **Por que isso te faz faturar mais:** com galpão e raio definidos, o LocFlow já sabe de onde sai a entrega e até onde compensa atender. Você cota frete na hora, não promete entrega fora do alcance e organiza as rotas a partir do ponto certo — menos viagem perdida, mais pedido fechado.
 {% endhint %}
+
+## Cobertura de entrega: o galpão confere o raio {#cobertura-de-entrega}
+
+Com o interruptor **"Sempre avaliar cobertura de entrega nos orçamentos"** ligado, o galpão **confere o raio**: num pedido com entrega pela equipe, o estoque dele só conta se o endereço do cliente estiver dentro do raio de atendimento. É o que impede o orçamento de prometer cadeiras que estão num galpão que não chega até o cliente.
+
+> Se o Norte tem 100 e o Sul tem 100, mas só o Norte chega ao cliente, o pedido pode ter no máximo 100.
+
+E o pedido **não fica preso a um galpão**: um pedido que mais de um galpão alcança pode sair de qualquer um deles — o sistema reserva do grupo, e o roteiro escolhe de onde sai.
+
+| Situação | O que vale |
+| --- | --- |
+| **Algum galpão confere o raio** | Cada pedido com entrega conta só com os galpões que alcançam o endereço dele. |
+| **Nenhum galpão confere** | Todo pedido conta com o **estoque da empresa inteira**. Nenhum endereço é localizado para isso. |
+| **Alguns conferem, outros não** | Vale a regra que você escolher em **Regras de estoque › "Locais que contam nas entregas"**: **Todos os locais** (padrão) ou **Só os galpões que conferem o raio e alcançam o endereço**. |
+| **Loja** | Não entrega: o estoque dela conta só para a retirada no balcão. |
+
+Para conferir, o LocFlow usa o ponto do endereço no mapa; um endereço salvo sem ponto é localizado automaticamente, por 1 crédito. Os avisos que o orçamento mostra, e o que muda com o bloqueio de estoque ligado ou desligado, estão em [O pedido não escolhe galpão](../orcamentos/pedido-sem-galpao.md).
 
 ## Bloqueio de estoque: o coração da disponibilidade
 
@@ -136,7 +154,7 @@ O resultado: a Maria fecha os dois pedidos **com tranquilidade** ou sabe, na hor
 
 O bloqueio protege você **na hora de fechar** o pedido. Para ver o que existe no galpão agora e o que estará livre numa data futura, o LocFlow tem uma tela dedicada — com a **Posição** (o físico de agora), a **previsão por data** e a **Data de Liberação** de cada item, que já considera o retorno mais o tempo de preparo.
 
-Veja [Posição e previsão de estoque](posicao-e-previsao.md).
+Veja [Posição e previsão de estoque](posicao-e-previsao.md). Para ver o que cada galpão vai ter depois dos roteiros em aberto — e o que a empresa já prometeu sem galpão —, veja [Estoque por galpão e previsão pelos roteiros](estoque-por-galpao.md).
 
 ## Próximo passo
 
