@@ -114,7 +114,7 @@ Vale saber: **é daqui que sai o bloqueio de estoque**. O LocFlow não olha as d
 | **Retirada ou devolução no galpão** pelo cliente | Vale o **dia inteiro** — não há hora garantida |
 | Movimento sem horário definido | Vale o **dia inteiro** daquela data |
 
-Sobre esse período o Motor de Estoque ainda soma a **folga** configurada. Por isso, definir o horário de um movimento não é burocracia: **quanto mais preciso o horário, mais apertado (e mais rentável) o bloqueio**. Uma retirada marcada para "terça, das 14h às 18h" libera o item na terça à noite; a mesma retirada sem horário trava a terça inteira.
+Sobre esse período as Regras de estoque ainda somam a **folga** configurada. Por isso, definir o horário de um movimento não é burocracia: **quanto mais preciso o horário, mais apertado (e mais rentável) o bloqueio**. Uma retirada marcada para "terça, das 14h às 18h" libera o item na terça à noite; a mesma retirada sem horário trava a terça inteira.
 
 {% hint style="warning" %}
 **As datas precisam fazer sentido entre si.** O material tem de sair **antes** de o evento começar e voltar **depois** de ele terminar. Se você agendar um recolhimento antes do fim do evento, o LocFlow avisa e pede correção — não deixa passar. Entenda a regra em [Duração, cobrança e bloqueio de uso](duracao-e-bloqueio.md#a-regra-que-o-locflow-cobra-de-voce).

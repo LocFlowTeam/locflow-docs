@@ -30,7 +30,7 @@ flowchart TB
     HUB --> OPER[Regras de operação<br/>configuração única]
     CALC --> FRT[Motor de Frete]
     CALC --> ORC[Motor de Orçamento]
-    OPER --> EST[Motor de Estoque]
+    OPER --> EST[Regras de estoque]
     OPER --> LOG[Motor de Logística]
     OPER --> OPO[Operação do Orçamento]
     OPER --> OPF[Operação do Frete]
@@ -84,7 +84,7 @@ Não confunda: o **valor mínimo** é versionado e fica neste motor. Já **taxa 
 
 São os motores **operacionais**: configuração única, editada direto na tela. Vale sempre o que estiver salvo.
 
-### Motor de Estoque {#motor-de-estoque}
+### Regras de estoque {#motor-de-estoque}
 
 Define **quando os itens ficam reservados** ao cliente — ou seja, por quanto tempo um item fica indisponível quando entra num orçamento. É o que impede alugar o mesmo item para dois clientes no mesmo período.
 
@@ -116,7 +116,7 @@ Esse motor tem uma página dedicada, porque ele se cruza com a forma como você 
 
 Aqui também ficam as **regras de disponibilidade da casa** — a chave "Bloquear orçamento sem estoque", o teto de overbooking e o termo de responsabilidade. Veja [Galpões e disponibilidade](../estoque/galpoes-e-disponibilidade.md#bloquear-ou-permitir-orcamento-sem-estoque).
 
-Na mesma seção, **"Cobertura de entrega dos galpões"** mostra quantos galpões conferem o raio (ex.: *"2 de 3 galpões conferem o raio"*) e diz quando vale o estoque da empresa inteira: só quando **nenhum** galpão confere. Quando uns conferem e outros não, aparece também **"Locais que contam nas entregas"** — **Todos os locais** (padrão) ou **Só os galpões que conferem o raio e alcançam o endereço**. Veja [O pedido não escolhe galpão](../orcamentos/pedido-sem-galpao.md#quem-nao-confere-o-raio).
+Na mesma seção, **"Cobertura de entrega dos galpões"** mostra quantos galpões conferem o raio (ex.: *"2 de 3 galpões conferem o raio"*) e diz quando vale o estoque da empresa inteira: só quando **nenhum** galpão confere. Quando uns conferem e outros não, aparece também **"Locais que contam nas entregas"** — **Todos os locais** (padrão) ou **Só os galpões que conferem o raio e alcançam o endereço**. Sem crédito para localizar o endereço (ou se o mapa não responder), a distância não é conferida: os galpões que conferem o raio contam como se alcançassem o endereço, e os outros seguem essa mesma regra — entram em **Todos os locais** e ficam de fora em **Só os galpões que conferem o raio**. Veja [O pedido não escolhe galpão](../orcamentos/pedido-sem-galpao.md#quem-nao-confere-o-raio).
 
 ### Motor de Logística {#motor-de-logistica}
 
@@ -287,14 +287,14 @@ Alguns recursos de motor podem estar disponíveis apenas em um **plano superior*
 
 * **"Meus orçamentos saem com frete errado."** Confira o **Motor de Frete**: lembre que os valores valem **por viagem** (cada movimento, ida e volta), não pelo orçamento inteiro. Use o **Simulador** para testar antes de publicar.
 * **"A equipe começou a preparar um pedido que ainda não foi cobrado."** Em **Motor de Logística**, ligue **"Exigir fatura emitida para iniciar a logística"**.
-* **"O mesmo item foi reservado para dois clientes."** Revise o **Motor de Estoque**: provavelmente está no **mínimo justo**, sem folga nenhuma entre uma locação e a próxima. Passe para **Com folga** e informe quanto tempo a sua operação costuma precisar depois que o material volta.
+* **"O mesmo item foi reservado para dois clientes."** Revise as **Regras de estoque**: provavelmente está no **mínimo justo**, sem folga nenhuma entre uma locação e a próxima. Passe para **Com folga** e informe quanto tempo a sua operação costuma precisar depois que o material volta.
 * **"Quero que fretes altos passem por mim antes de fechar."** Em **Operação do Frete**, escolha **Aprovar acima de um valor** e defina o limite.
 * **"Um cliente pagou a mais e não sei o que fazer com o troco."** O **Operação da Cobrança** já decide o padrão (crédito ou dinheiro) e avisa a equipe.
 * **"Descobri o mesmo cliente cadastrado duas vezes, com o histórico partido."** Em **Operação de Contatos**, ligue **Telefone identifica o contato**: da próxima vez, quem digitar aquele celular é avisado na hora. As duplicatas que já existem continuam lá — a regra não mexe no passado.
 
 ## Próximo passo {#proximo-passo}
 
-* [Duração, cobrança e bloqueio de uso](../orcamentos/duracao-e-bloqueio.md) — o Motor de Estoque em detalhe.
+* [Duração, cobrança e bloqueio de uso](../orcamentos/duracao-e-bloqueio.md) — as Regras de estoque em detalhe.
 * [Valores: acréscimos, frete e descontos](../orcamentos/valores.md) — onde o Motor de Frete aparece no orçamento.
 * [Aprovação de orçamentos](../orcamentos/aprovacao.md) — o que acontece quando a Operação do Frete trava um pedido.
 * [Frete por fornecedor: o detentor da política](motor-de-frete-detentor.md) — como cada fornecedor de frete tem a sua própria política de aprovação.

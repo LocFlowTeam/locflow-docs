@@ -69,7 +69,7 @@ flowchart LR
 
 ### A política: quanta folga somar
 
-No Motor de Estoque (em Ajustes > Motores) você escolhe **uma política**, que vale para a operação inteira. São **duas** opções, e a única diferença entre elas é a folga:
+Em **Regras de estoque** (em Ajustes > Motores, ou no menu do Estoque) você escolhe **uma política**, que vale para a operação inteira. São **duas** opções, e a única diferença entre elas é a folga:
 
 | Política | Quando o item fica reservado | Indicada para |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ Isso é proteção, não burocracia: cada aviso desses representa um pedido que 
 
 ## Bloquear (ou permitir) orçamento sem estoque {#bloquear-ou-permitir-orcamento-sem-estoque}
 
-No mesmo Motor de Estoque existe uma chave que decide **o que acontece quando falta item para fechar um pedido**: **"Bloquear orçamento sem estoque"**.
+Nas mesmas Regras de estoque existe uma chave que decide **o que acontece quando falta item para fechar um pedido**: **"Bloquear orçamento sem estoque"**.
 
 - **Ligada (padrão):** o LocFlow **não deixa fechar** um orçamento se algum item não tem estoque disponível na janela de bloqueio. É a regra da casa "não aluga o que não tem" — segura, recomendada para a maioria.
 - **Desligada:** você **permite** fechar mesmo sem estoque cheio — mas de forma **controlada**, não ilimitada.

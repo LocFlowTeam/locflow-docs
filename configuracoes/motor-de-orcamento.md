@@ -73,11 +73,11 @@ O texto de ajuda da tela:
 >
 > Preços e políticas mudam com frequência; a validade evita orçamentos com regras antigas. O valor aqui definido é apenas um padrão para agilizar novos orçamentos — o operador pode alterar a validade em cada orçamento.
 >
-> Qualquer pré-reserva de itens deve respeitar o prazo de validade: os itens só ficam pré-reservados enquanto o orçamento não tiver vencido. Para saber se a pré-reserva bloqueia itens do estoque, consulte o Motor de Estoque.
+> Qualquer pré-reserva de itens deve respeitar o prazo de validade: os itens só ficam pré-reservados enquanto o orçamento não tiver vencido. Para saber se a pré-reserva bloqueia itens do estoque, consulte as Regras de estoque.
 {% endhint %}
 
 {% hint style="warning" %}
-**Validade e estoque andam juntos.** Enquanto a proposta está dentro da validade, qualquer pré-reserva de itens vale; depois de vencer, os itens deixam de ficar segurados. **Se** essa pré-reserva chega a bloquear o item para outro cliente é decisão do **Motor de Estoque** — veja [Duração, cobrança e bloqueio de uso](../orcamentos/duracao-e-bloqueio.md).
+**Validade e estoque andam juntos.** Enquanto a proposta está dentro da validade, qualquer pré-reserva de itens vale; depois de vencer, os itens deixam de ficar segurados. **Se** essa pré-reserva chega a bloquear o item para outro cliente é decisão das **Regras de estoque** — veja [Duração, cobrança e bloqueio de uso](../orcamentos/duracao-e-bloqueio.md).
 {% endhint %}
 
 Informe um número **inteiro de dias maior que zero**.

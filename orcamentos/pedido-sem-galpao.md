@@ -51,13 +51,13 @@ No aluguel, a frase diz também **quando** falta: num dia específico, ou "duran
 | **Falta material nos galpões que alcançam** (a empresa inteira teria) | A linha do item mostra **"Só N nos galpões que alcançam a entrega"** ou **"Nenhum nos galpões que alcançam a entrega"**. Abaixo, a frase que explica quem alcança e quanto falta, e como contar outro galpão: *"Para contar outro galpão, aumente o raio de atendimento dele ou desligue nele a conferência de cobertura."* |
 | **Nenhum galpão alcança o endereço** | A linha mostra **"Fora da cobertura de entrega"**, e o aviso lista cada galpão com a distância e o raio dele: *"Nenhum galpão alcança este pedido: o endereço de entrega fica fora do raio de atendimento — …"*. As saídas: corrigir o endereço, aumentar o raio de um galpão ou desligar nele a conferência. |
 | **O endereço não pôde ser localizado** | *"Não foi possível localizar o endereço de entrega para conferir o raio de atendimento dos galpões. Marque o ponto no mapa ou confira o logradouro, o município e a UF — e o CEP, se houver."* (A mesma frase existe para o endereço de recolhimento.) |
-| **Sem crédito para localizar, ou o mapa não respondeu** | Sempre um aviso, nunca uma trava: *"Cobertura de entrega não conferida: não há crédito para localizar o endereço salvo."* — seguido de quais galpões o estoque contou. |
+| **Sem crédito para localizar, ou o mapa não respondeu** | Sempre um aviso, nunca uma trava: *"Cobertura de entrega não conferida: não há crédito para localizar o endereço salvo."* — seguido de quais galpões o estoque contou: os que conferem o raio contam como se alcançassem o endereço, e os outros seguem a regra **"Locais que contam nas entregas"** (veja [Quem não confere o raio](#quem-nao-confere-o-raio)). |
 | **Ainda sem endereço** | *"A cobertura de entrega será conferida quando houver endereço de entrega."* |
 
-Depois de salvo, a [ficha do pedido](acompanhando-e-fechando.md) mantém o aviso enquanto a entrega pela equipe não sai: **"Nenhum galpão alcança este endereço"** — *"O roteiro pode sair de qualquer galpão, com aviso."*
+Depois de salvo, a [ficha do pedido](acompanhando-e-fechando.md) mantém o aviso enquanto a entrega pela equipe não sai: **"Nenhum galpão alcança este endereço"** — *"O roteiro pode sair de qualquer galpão, com aviso."* Ele fica sempre à vista na ficha, mesmo quando há outros avisos — nunca escondido no **"+N avisos"**.
 
 {% hint style="info" %}
-**Quer ver quem segura o material?** Toque no item em falta. A folha **"Quem está segurando"** mostra, para a entrega pela equipe, os galpões que alcançam aquele pedido e a empresa inteira, com os pedidos que ocupam cada um no período. Veja [As fichas do galpão e do item](../estoque/fichas-do-galpao-e-do-item.md#quem-esta-segurando).
+**Quer ver quem segura o material?** Toque no item em falta. A folha **"Quem segura"** mostra, para a entrega pela equipe, os galpões que alcançam aquele pedido e a empresa inteira, com os pedidos que ocupam cada um no período. Veja [As fichas do galpão e do item](../estoque/fichas-do-galpao-e-do-item.md#folha-quem-segura).
 {% endhint %}
 
 ## Recusa ou aviso: a chave "Bloquear orçamento sem estoque" {#recusa-ou-aviso}
@@ -100,7 +100,7 @@ Para ver de relance quem confere:
 
 ### Alguns conferem, outros não
 
-Aí a organização precisa decidir **uma regra para todos os pedidos**. O LocFlow pergunta na primeira vez que isso acontece — ao salvar o galpão que deixa a empresa nessa situação, na folha **"Locais que contam no estoque dos orçamentos"** — e a resposta pode ser mudada depois em **Regras de estoque**, no parâmetro **"Locais que contam nas entregas"**:
+Aí a organização precisa decidir **uma regra para todos os pedidos**. O LocFlow pergunta na primeira vez que isso acontece — ao salvar o galpão que deixa a empresa nessa situação, na folha **"Locais que contam nas entregas"** (*"Para o estoque dos orçamentos com entrega, considerar:"*) — e a resposta pode ser mudada depois em **Regras de estoque**, no parâmetro de mesmo nome:
 
 | Opção | O que o aplicativo diz |
 | --- | --- |
