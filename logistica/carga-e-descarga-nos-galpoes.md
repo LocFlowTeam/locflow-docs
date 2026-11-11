@@ -54,6 +54,7 @@ Se o sistema recusar a saída de um galpão, o aplicativo nunca esconde isso:
 
 * Em **Confirmar carga e sair** (ou **Confirmar descarga e sair**), a carga fica registrada e o aviso diz **"Carga registrada — a saída não"** (ou **"Descarga registrada — a saída não"**), com o galpão e o motivo.
 * Em **Continuar sem carregar aqui** (ou **Continuar sem descarregar aqui**), aparece **"A saída de {galpão} não foi registrada"**, com o motivo. A equipe segue para o próximo ponto.
+* Se outro celular da equipe **já registrou** a saída daquele galpão, não é erro: aparece **"A saída de {galpão} já estava registrada"**, o **Cheguei** guardado é liberado e a equipe segue.
 
 ### Quando a carga sai diferente do plano
 

@@ -53,7 +53,7 @@ Escolha um galpão, no **Agora**, e o número dele deixa de ser só o que está 
 Na prática:
 
 * **Um roteiro que leva material daqui já separa esse material:** ele sai do número na hora em que o roteiro é salvo, antes de o caminhão sair.
-* **O que um recolhimento vai descarregar aqui entra no número** desde já.
+* **O que um recolhimento vai descarregar aqui entra no número** desde já. Conta o galpão onde o material de fato desce: com uma descarga no meio da rota, o que a equipe recolhe antes dela conta naquele galpão, e o que ela recolhe depois conta no galpão de partida, onde a viagem termina.
 * **Uma transferência de outro galpão para cá** também entra, desde que é registrada.
 * **Roteiros com a saída atrasada também contam.** Um roteiro que deveria ter saído e não saiu ainda vai levar aquele material.
 

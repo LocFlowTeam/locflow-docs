@@ -53,6 +53,8 @@ O retorno desse mesmo material — a conferência do que voltou — também pass
 
 Em **Dar baixa** e **Registrar avaria** abertas pelo menu, o produto nessa situação **aparece** na lista **"Qual item?"** — apagado, no fim da lista, com **"?"** e **"sem cadastro"** no lugar do número, e sem poder ser escolhido —, com a mesma frase embaixo. Assim você não fica procurando um item que não aparece: ele está ali, e a tela diz por que não dá para lançar a saída. Um estoque **com** registro e zerado continua fora da lista, porque não há o que baixar.
 
+Nas outras operações que tiram material — **Transferir entre locais**, **Registrar saída**, **Enviar para reparo** e **Reclassificar** — abertas num estoque sem cadastro, a linha do estoque no topo, o item escolhido em **"Qual item?"** e o campo de quantidade também mostram **"?"** e **"sem cadastro"** no lugar do número. O sistema não sabe quantas unidades há ali; o limite do campo continua valendo, mas o número não é mostrado como se fosse o estoque.
+
 **Na contagem de vários itens de uma vez**, os estoques sem cadastro ficam de fora — sem uma entrada registrada, não há número para conferir. A folha avisa quais ficaram de fora, por exemplo: *"1 lote sem cadastro ficou de fora (Banqueta no galpão Sul) — sem uma entrada registrada, não há número para conferir. Conte-o pela ficha do item."* Faça a contagem deles pela ficha do item.
 
 {% hint style="info" %}
