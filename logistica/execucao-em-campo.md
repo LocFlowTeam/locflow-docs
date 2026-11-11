@@ -239,7 +239,7 @@ E o melhor: **ninguém precisa criar nada na mão depois**. Ao pular, o LocFlow 
 
 Cumpridas as paradas, o app conduz o **retorno ao galpão**, mostrando a **carga de retorno** (o que volta — itens não entregues ou retirados de locação). Registrada a volta, a execução está **concluída**.
 
-Quando o roteiro foi planejado com os galpões da rota e volta com material a bordo, a última parada é a **descarga**: confira o que voltou e toque em **Confirmar descarga e concluir** — o mesmo toque registra a descarga e o retorno. Se o roteiro descarrega em outro galpão antes, o app leva a equipe até lá primeiro. Veja [Carga e descarga nos galpões](carga-e-descarga-nos-galpoes.md#de-volta).
+Quando o roteiro foi planejado com os galpões da rota e volta com material a bordo, a última parada é a **descarga**, no galpão onde a viagem termina — o último galpão de chegada do roteiro (sem nenhum escolhido, o de partida). Confira o que voltou e toque em **Confirmar descarga e concluir** — o mesmo toque registra a descarga e o retorno. Se o roteiro descarrega em outros galpões antes, o app leva a equipe até eles primeiro. Veja [Carga e descarga nos galpões](carga-e-descarga-nos-galpoes.md#de-volta).
 
 ## Por porte: do simples ao escalável
 

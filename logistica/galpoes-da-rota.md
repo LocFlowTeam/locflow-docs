@@ -7,9 +7,9 @@ description: No planejamento, o roteiro diz de quais galpões sai, em que ordem 
 
 O [pedido não escolhe galpão](../orcamentos/pedido-sem-galpao.md): quem decide de onde o material sai é o **roteiro**. No planejamento, o bloco **"Galpões da rota"** responde três perguntas:
 
-* **De onde a equipe parte** — e para onde volta.
+* **De onde a equipe parte.**
 * **Em quais outros galpões ela carrega**, e em que ordem, antes dos clientes.
-* **Onde ela descarrega** o que recolheu, antes de voltar.
+* **Onde ela descarrega** o que recolheu — e onde a viagem termina.
 
 Você escolhe **por onde** a equipe passa. **Quanto** sai de cada galpão o sistema calcula ao salvar, conferindo o estoque de cada um.
 
@@ -19,7 +19,7 @@ O bloco aparece no passo 3, no momento **"O que levar"** do [planejamento](plane
 
 ## Saída: de onde a equipe parte {#saida}
 
-A primeira linha, **SAÍDA**, mostra o galpão de partida com o número de ordem — por exemplo, **"1º Galpão Centro"**. É dele que a equipe sai e é para ele que ela volta no fim.
+A primeira linha, **SAÍDA**, mostra o galpão de partida com o número de ordem — por exemplo, **"1º Galpão Centro"**. É dele que a equipe sai e, se nenhum outro galpão de chegada for escolhido, é nele que a viagem termina.
 
 * Enquanto ninguém escolheu, aparece **"Saída a definir"** e o link **Escolher**.
 * Para mudar, toque em **Trocar**. O galpão novo **substitui** o antigo — não se soma a ele. Os pedidos que você já escolheu continuam no roteiro.
@@ -38,7 +38,9 @@ Toque em **Carregar em outro galpão** para acrescentar uma parada de carga. Os 
 
 A seção **CHEGADA** diz onde desce o que a equipe recolheu dos clientes. Sem nada escolhido, ela mostra **"Descarrega em {galpão de partida}, ao voltar."**
 
-Para descarregar em outro lugar antes de voltar, toque em **Descarregar em outro galpão**. Um mesmo galpão pode estar **nas duas listas** — a equipe carrega ali na ida e descarrega ali na volta. Cada passagem conta como uma parada.
+Para descarregar em outro lugar, toque em **Descarregar em outro galpão**. Um mesmo galpão pode estar **nas duas listas** — a equipe carrega ali na ida e descarrega ali na volta. Cada passagem conta como uma parada.
+
+**A viagem termina no último galpão de chegada.** É para lá que o aplicativo leva a equipe no fim, é ali que ela confirma o retorno e é ali que desce o que voltou dos clientes — inclusive o que ninguém registrou. Na linha do tempo, esse galpão mostra o **"Descarrega N"** da volta; o galpão de partida continua no fim, sem descarga, porque a distância, o tempo e o preço da rota contam a volta do veículo até ele. Veja [Carga e descarga nos galpões](carga-e-descarga-nos-galpoes.md#de-volta).
 
 ## A carga de cada galpão {#a-carga-de-cada-galpao}
 
@@ -69,6 +71,8 @@ Vale a mesma chave do orçamento, **"Bloquear orçamento sem estoque"** (em Regr
 * **Ligada:** com falta confirmada pelo estoque, o roteiro **não salva**. O app volta ao planejamento com o detalhe aberto: *"Os galpões da rota não têm o material — Acrescente um galpão à saída ou troque a saída antes de salvar."* Ao editar um roteiro, a trava só vale se você mexeu nos galpões ou nos pedidos dele.
 * **Desligada:** o roteiro salva, e a mensagem diz **"Roteiro … criado, com aviso de estoque"** (ou *"Roteiro atualizado, com aviso de estoque"*).
 
+A ajuda (**?**) do cartão diz o mesmo, na página **Falta de material**, conforme a chave da sua empresa. A **capacidade** do veículo, ao contrário, nunca impede salvar: ela só avisa, e a decisão de sair é sua.
+
 {% hint style="warning" %}
 **Depois que a equipe saiu, a rota não ganha outro galpão.** Se algo falta num roteiro já em andamento, o app diz: *"A equipe já saiu: a rota não ganha outro galpão. Tire da rota o pedido que falta."*
 {% endhint %}
@@ -93,10 +97,10 @@ O botão abre a **otimização inteligente** — a mesma que ordena os clientes,
 | **Ordenar as N passagens pelos galpões** | **1 crédito por passagem**. O galpão de partida não conta. Um galpão que é saída e chegada são **duas** passagens. |
 | **Traçar o trajeto real** | O traçado no mapa, que já vem ligado. |
 
-Abaixo, o total (**"até N créditos"**), o **Saldo atual** e como ele fica **Após a operação**. Você só paga ao tocar em **Confirmar e otimizar**. Sem saldo, o app avisa antes: *"Saldo insuficiente — Pode custar até N créditos; você tem M."*
+Abaixo, o total (**"até N créditos"**), o **Saldo atual** e como ele fica **Após a operação**. Você só paga ao tocar em **Confirmar e otimizar**. Sem saldo, o app avisa antes: *"Saldo insuficiente — Pode custar até N créditos; você tem M."* Ao terminar, o aviso diz quanto foi usado — por exemplo, *"5 paradas em sequência · 7 créditos usados"*.
 
 {% hint style="info" %}
-**Exemplo.** A rota parte do galpão A, carrega também em B e descarrega em C antes de voltar. São 3 galpões diferentes: o botão aparece. As passagens cobradas são B e C — **2 créditos** além da ordem dos clientes. Se B também fosse chegada, seriam 3.
+**Exemplo.** A rota parte do galpão A, carrega também em B e descarrega em C, onde a viagem termina. São 3 galpões diferentes: o botão aparece. As passagens cobradas são B e C — **2 créditos** além da ordem dos clientes. Se B também fosse chegada, seriam 3.
 {% endhint %}
 
 Se você já tinha arrumado a ordem à mão e a otimização encontrar outra, ela **não passa por cima**: aparece o cartão **"A otimização sugere outra ordem"**, com **Aplicar** e **Manter a minha**.

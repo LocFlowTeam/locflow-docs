@@ -121,8 +121,8 @@ No topo deste momento fica o painel **"a carga cabe?"** (veja [mais abaixo](#a-c
 
 O pedido não diz de qual galpão sai — quem diz é o roteiro. No bloco **Galpões da rota** você escolhe:
 
-* a **SAÍDA** — o galpão de onde a equipe parte e para onde volta (**Escolher** ou **Trocar**), e, se precisar, outros galpões em **Carregar em outro galpão**, na ordem em que a equipe passa por eles;
-* a **CHEGADA** — onde a equipe descarrega o que recolheu antes de voltar (**Descarregar em outro galpão**). Sem nada escolhido, ela descarrega no galpão de onde partiu.
+* a **SAÍDA** — o galpão de onde a equipe parte (**Escolher** ou **Trocar**), e, se precisar, outros galpões em **Carregar em outro galpão**, na ordem em que a equipe passa por eles;
+* a **CHEGADA** — onde a equipe descarrega o que recolheu (**Descarregar em outro galpão**). A viagem da equipe termina no último galpão de chegada; sem nada escolhido, ela descarrega e termina no galpão de onde partiu.
 
 Ao salvar, o LocFlow confere se esses galpões têm o material e reparte a carga entre eles. Se faltar, o planejamento diz o que e sugere o galpão que resolve. Com uma empresa de um galpão só, o bloco nem aparece. Tudo isso, em detalhe, em [Galpões da rota](galpoes-da-rota.md).
 
@@ -142,7 +142,7 @@ A rota aparece como uma **linha do tempo**, no jeito de um app de mapas: começa
 Com base nisso, a linha do tempo projeta a carga **planejada**: a **carga de saída** no galpão (tudo que será entregue), o **saldo a bordo após** cada parada e a **carga de retorno** no fim. Esses números são uma **estimativa do planejamento** (por isso o rótulo *planejado*) — o saldo **real** é o que a execução registra parada a parada.
 
 {% hint style="info" %}
-**Um roteiro pode passar em mais de um galpão.** Ele parte de um galpão (para onde volta no fim), pode carregar em outros antes dos clientes e descarregar em outro na volta. Na linha do tempo, cada galpão aparece com o que a equipe faz ali — **"Carrega N"** ou **"Descarrega N"**. Veja [Galpões da rota](galpoes-da-rota.md).
+**Um roteiro pode passar em mais de um galpão.** Ele parte de um galpão, pode carregar em outros antes dos clientes e descarregar em outro na volta — e a viagem da equipe termina no último galpão de chegada. Na linha do tempo, cada galpão aparece com o que a equipe faz ali — **"Carrega N"** ou **"Descarrega N"**; o **Retorno** ao galpão de partida continua no fim, porque a distância e o tempo contam a volta do veículo. Veja [Galpões da rota](galpoes-da-rota.md#chegada).
 {% endhint %}
 
 #### Endereços sem localização no mapa
