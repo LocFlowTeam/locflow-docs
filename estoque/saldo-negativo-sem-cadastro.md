@@ -23,6 +23,10 @@ Um produto tem estoque registrado num local quando alguém já disse ao sistema 
 
 Sem nada disso, o produto aparece no Painel de Estoque com **"?"** no lugar do número e o selo **sem cadastro**. Na ficha do item, o selo é **Sem entrada**, com o aviso **"Nenhuma entrada registrada"** — *"Os números deste produto só valem depois da primeira entrada no estoque."*
 
+{% hint style="info" %}
+**"?" e um número negativo no mesmo cartão.** O **"?"** no lugar do número de livres diz que o produto não tem entrada registrada naquele local — por isso o sistema não afirma quantos estão livres. O número negativo em **"no local ao todo"** (por exemplo, *"−5 no local ao todo"*) é quanto saiu além do que estava registrado: uma entrega, uma carga do roteiro ou uma venda. Faça uma [contagem](#como-acertar) para o número voltar a valer.
+{% endhint %}
+
 ## Quais saídas podem deixar o saldo negativo {#saidas-automaticas}
 
 Só as que o **próprio pedido** faz, sem ninguém digitar quantidade:
@@ -47,6 +51,10 @@ O retorno desse mesmo material — a conferência do que voltou — também pass
 
 É a mesma frase com que o servidor recusa, caso o pedido chegue a ser enviado.
 
+Em **Dar baixa** e **Registrar avaria** abertas pelo menu, o produto nessa situação **aparece** na lista **"Qual item?"** — apagado, no fim da lista e sem poder ser escolhido —, com a mesma frase embaixo. Assim você não fica procurando um item que não aparece: ele está ali, e a tela diz por que não dá para lançar a saída. Um estoque **com** registro e zerado continua fora da lista, porque não há o que baixar.
+
+**Na contagem de vários itens de uma vez**, os estoques sem cadastro ficam de fora — sem uma entrada registrada, não há número para conferir. A folha avisa quais ficaram de fora, por exemplo: *"1 lote sem cadastro ficou de fora (Banqueta) — sem uma entrada registrada, não há número para conferir. Conte-o pela ficha do item."* Faça a contagem deles pela ficha do item.
+
 {% hint style="info" %}
 **E o ajuste?** O ajuste é a **contagem**: você diz quantas unidades contou, e o sistema grava a diferença. Ela nunca deixa o saldo abaixo de zero — e, de quebra, **registra** o produto naquele local.
 {% endhint %}
@@ -62,7 +70,7 @@ A notificação **"Saída de galpão sem registro"** (ou **"Saída de loja sem r
 
 O texto diz exatamente o que aconteceu, por exemplo:
 
-> Saíram 5 unidades de Cadeira do Sul para o pedido ORC-12, e o Sul não tem registro desse produto. O produto está registrado no Norte, que também atende o pedido: confira de onde o material saiu e faça a contagem no Sul.
+> Saíram 5 unidades de Cadeira do galpão Sul para o pedido ORC-12, e o galpão não tem registro desse produto. O produto está registrado no galpão Norte, que também atende o pedido: confira de onde o material saiu e faça a contagem no galpão Sul.
 
 Os botões levam direto ao que conferir: **Ver orçamento** e **Ver o produto no estoque**.
 
@@ -89,7 +97,7 @@ Ele vem **ligado** e pode ser desligado como qualquer outro aviso — veja [Cent
 3. Pronto: o saldo passa a valer, e o produto deixa de ser "sem cadastro" naquele local.
 
 {% hint style="warning" %}
-**Com o saldo já negativo, prefira a contagem à entrada.** A contagem diz o número certo de uma vez. Uma **entrada** soma ao saldo que está lá: com −5, registrar a entrada de 10 cadeiras deixa 5, não 10.
+**Com o saldo já negativo, prefira a contagem à entrada.** A contagem diz o número certo de uma vez. Uma **entrada** soma ao saldo que está lá: com −5, registrar a entrada de 10 cadeiras deixa 5, não 10. A ficha do item avisa isso antes do toque em **Registrar entrada**: *"Saiu mais do que havia registro: o saldo aqui está em −5. Uma entrada soma a esse saldo (10 que entram deixam 5). Para registrar quanto há de fato, faça uma contagem."*
 {% endhint %}
 
 Se o produto **está registrado** no galpão e mesmo assim ficou abaixo de zero, o painel avisa na faixa da [previsão pelos roteiros](estoque-por-galpao.md#faixa): *"… já estão com o saldo abaixo de zero aqui: saiu mais do que o sistema tinha. Vale conferir a contagem."* O caminho é o mesmo: contar.

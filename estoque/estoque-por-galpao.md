@@ -91,7 +91,7 @@ Quando algum galpão confere o raio de entrega, a faixa de um galpão acrescenta
 **Para prometer, olhe a visão Empresa.** O número de um galpão diz o que vai estar na prateleira dele depois dos roteiros — não o que você pode vender. Parte desse material pode já estar prometida a pedidos que ainda esperam roteiro.
 {% endhint %}
 
-Quer saber **quais** pedidos são esses? Na Visão geral, toque em **Quem está segurando**: com um galpão escolhido, a folha mostra as reservas dele e, à parte, o bloco **"Prometido sem galpão"** e os pedidos que estão **"Em outro galpão: {nome}"**. Veja [As fichas do galpão e do item](fichas-do-galpao-e-do-item.md#quem-esta-segurando).
+Quer saber **quais** pedidos são esses? Na Visão geral, toque em **Quem segura**: com um galpão escolhido, a folha mostra as reservas dele e, à parte, o bloco **"Prometido sem galpão"** e os pedidos que estão **"Em outro galpão: {nome}"**. Veja [As fichas do galpão e do item](fichas-do-galpao-e-do-item.md#folha-quem-segura).
 
 ## A loja {#a-loja}
 

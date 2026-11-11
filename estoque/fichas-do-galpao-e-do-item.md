@@ -5,7 +5,7 @@ description: A ficha do galpão mostra o dia dele e o que ainda não tem galpão
 
 # As fichas do galpão e do item
 
-Duas fichas contam o estoque de perto: a do **galpão** (o que acontece ali hoje e o que está guardado) e a do **item** (um produto, em cada local, e quem está segurando ele). As duas seguem a mesma ideia do [Painel de Estoque](estoque-por-galpao.md): um pedido ganho sem roteiro é da **empresa**, não de um galpão — e as fichas mostram isso à parte, em vez de esconder.
+Duas fichas contam o estoque de perto: a do **galpão** (o que acontece ali hoje e o que está guardado) e a do **item** (um produto, em cada local, e quem segura ele). As duas seguem a mesma ideia do [Painel de Estoque](estoque-por-galpao.md): um pedido ganho sem roteiro é da **empresa**, não de um galpão — e as fichas mostram isso à parte, em vez de esconder.
 
 ## A ficha do galpão {#ficha-do-galpao}
 
@@ -57,11 +57,11 @@ Abra pela lista da seção **Itens** do Painel de Estoque. A ficha mostra o prod
 
 * A legenda do número: *"previstas pelos roteiros, de N físicos"*, *"livres agora, de N físicos"* ou *"livres na janela, de N físicos"*.
 * O selo: **Disponível**, **Esgotado**, **Sem entrada** ou **Arquivado**.
-* Na visão **Empresa**, de uma empresa com mais de um local, a linha **"Prometido sem galpão: N un"** diz quanto deste produto já foi prometido a pedidos que ainda não têm roteiro. Quando o produto tem mais de um estoque (aluguel e venda, por exemplo), ela separa: *"Prometido sem galpão: 20 (Aluguel), 10 (Venda · Novo)"*.
+* Numa empresa com mais de um local, a linha **"Prometido sem galpão: N un"** diz quanto deste produto já foi prometido a pedidos que ainda não têm roteiro. Quando o produto tem mais de um estoque (aluguel e venda, por exemplo), ela separa: *"Prometido sem galpão: 20 (Aluguel), 10 (Venda · Novo)"*. Na visão **Empresa**, essa promessa já está no reservado. Com um **galpão** escolhido, ela aparece igual no topo — e ainda **não** está descontada daquele galpão, porque o roteiro ainda não decidiu de onde o material sai. Quando o topo precisa dizer outra coisa (uma falta, por exemplo), a promessa vem numa linha própria: **Prometido sem galpão** · N · *"Na empresa, ainda não descontado deste local"*.
 
 ### Aba Agora
 
-* **"N prometidos além do que existe"** — os pedidos pedem mais do que o estoque físico. O botão **Ver quem reserva** leva à aba Reservas.
+* **"N prometidos além do que existe"** — os pedidos pedem mais do que o estoque físico. O botão **Ver quem segura** leva à aba Reservas.
 * Os avisos de **abaixo de zero**, separados pela causa: *"Os roteiros contam com mais do que existe aqui"* ou *"O saldo daqui já está abaixo de zero"* (com *"Vale conferir a contagem."*).
 * A lista **Por galpão** (ou **Por local**), quando o produto está em mais de um lugar, com o número de cada um e o selo **Abaixo de zero** quando for o caso.
 * **"Para pedidos que só este galpão alcança"** — com um galpão escolhido, quando seus galpões conferem o raio e há pedidos que só ele alcança. Diz quanto ainda cabe de um **pedido novo** cujo endereço só este galpão alcança. Pode ser menor que o livre do galpão: parte do que está ali já é de pedidos que não têm outra saída. A explicação fica no menu **Mais do item › Ajuda**.
@@ -82,11 +82,11 @@ Com um galpão escolhido, o que a empresa segura **fora** dele vem em blocos sep
 
 Se ninguém segura o produto no período, a aba diz *"Ninguém segura este produto nos próximos 14 dias."*
 
-## A folha "Quem está segurando" {#quem-esta-segurando}
+## A folha "Quem segura" {#folha-quem-segura}
 
 A mesma pergunta — quem está ocupando este material, e quando — tem uma folha própria, que abre de três lugares:
 
-* No **Painel de Estoque › Visão geral**, pela pílula **Quem está segurando** do gráfico de disponibilidade. Com um galpão escolhido, ela mostra as reservas dele e os mesmos blocos de fora: **Prometido sem galpão** e **Em outro galpão**.
+* No **Painel de Estoque › Visão geral**, pela pílula **Quem segura** do gráfico de disponibilidade. Com um galpão escolhido, ela mostra as reservas dele e os mesmos blocos de fora: **Prometido sem galpão** e **Em outro galpão**.
 * Na **ficha do pedido**, aba **Material**, pelo link **Quem segura** da faixa de disponibilidade (ou pelo botão **Ver quem segura** do aviso de falta).
 * No **orçamento**, tocando num item em falta.
 
