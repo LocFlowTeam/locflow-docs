@@ -1,83 +1,97 @@
 ---
 icon: calendar-clock
-description: Como o orçamento organiza a ida e a volta dos seus itens — os movimentos, quem leva e as janelas de horário.
+description: Como o orçamento organiza a ida e a volta dos seus itens — quem leva, quem traz de volta e quando (as faixas de horário). De qual galpão sai a carga, quem decide é o roteiro.
 ---
 
 # Movimentos e janelas
 
-Quando você monta um orçamento, não basta dizer **o que** vai sair: o LocFlow também ajuda a definir **quando** os itens se movem e **quem** os leva. Essa parte do formulário é a seção de **movimentos logísticos** — o "vai e volta" do pedido.
+Quando você monta um orçamento, não basta dizer **o que** vai sair: o LocFlow também ajuda a definir **quando** os itens se movem e **quem** os leva. Essa parte do formulário são as seções **Saída do material** e **Retorno do material** — o "vai e volta" do pedido.
 
-A boa notícia: você não precisa preencher tudo de uma vez. Dá para começar com um "ainda não sei" e refinar depois. E o que muda entre **locação** e **venda** o sistema já cuida sozinho.
+A boa notícia: você não precisa preencher tudo de uma vez. Dá para mandar a proposta com a data ainda em aberto e refinar depois. E o que muda entre **locação** e **venda** o sistema já cuida sozinho.
 
 {% hint style="info" %}
-Esta página fala da seção de movimentos **dentro do orçamento**. Para entender a operação em campo depois que o pedido é fechado, veja [Visão geral da logística](../logistica/visao-geral.md).
+Esta página fala dos movimentos **dentro do orçamento**. Para entender a operação em campo depois que o pedido é fechado, veja [Visão geral da logística](../logistica/visao-geral.md).
 {% endhint %}
 
 ## O conceito: um movimento logístico
 
-Um **movimento logístico** é cada deslocamento dos seus itens. O LocFlow descreve cada movimento com três informações, na própria ajuda da tela:
+Um **movimento logístico** é cada deslocamento dos seus itens. O LocFlow descreve cada movimento assim, na própria ajuda da tela:
 
-> **Entrega** é quando os itens são levados ao local do evento. **Retirada** é quando são recolhidos após o evento. Cada movimento tem uma **data** e um **intervalo de horário**.
+> **Entrega** é quando os itens são levados ao local do evento. **Recolha** é quando são recolhidos após o evento. Cada movimento tem uma **data** e um **intervalo de horário**.
 
 Ou seja, todo movimento responde a três perguntas:
 
-- **Para onde vai?** (o destino — de qual galpão sai é decidido no [roteiro](pedido-sem-galpao.md))
-- **Quando?** (a data e a janela de horário)
-- **Quem faz?** (a sua equipe leva/busca, ou o cliente vai até a loja)
+- **Quem faz?** (a sua equipe leva e recolhe, ou o cliente vai até a loja)
+- **Para onde?** (o destino — de qual galpão sai é decidido no [roteiro](pedido-sem-galpao.md))
+- **Quando?** (a data e a faixa de horário)
 
 ### Locação tem duas pontas; venda tem uma
 
-A diferença mais importante depende da **natureza** do orçamento (entenda em [Locação e venda](../conceitos/locacao-e-venda.md)):
+A diferença mais importante depende do **tipo de negócio** do orçamento (entenda em [Locação e venda](../conceitos/locacao-e-venda.md)):
 
 | | Locação (aluguel) | Venda |
 | --- | --- | --- |
-| **Movimentos** | **Saída** (entrega) **e** retorno (retirada) | Só a **saída** (entrega) |
+| **Movimentos** | **Saída** (entrega) **e** retorno (recolha) | Só a **saída** (entrega) |
 | **O item** | Vai e **volta** | Sai em **definitivo** |
-| **Na tela** | Dois grupos: saída → retorno | Um grupo só |
+| **Na tela** | Duas seções: **Saída do material** → **Retorno do material** | Uma seção só |
 
-Em locação, a seção mostra dois blocos encadeados — primeiro a **saída do material**, depois o **retorno** —, com um separador entre eles indicando que um acontece **depois** do outro. Em venda, o ciclo termina na entrega, então o segundo bloco simplesmente não aparece.
+Em locação, o formulário mostra as duas seções, uma depois da outra — primeiro a **saída do material**, depois o **retorno**. Em venda, o ciclo termina na entrega, então o retorno simplesmente não aparece.
 
-## Quem leva e quem busca
+## Quem leva e quem traz de volta {#quem-leva}
 
-Cada ponta do movimento tem uma decisão simples — **"Quem leva o material?"** na saída e **"Quem traz de volta?"** no retorno:
+Cada seção começa com uma pergunta de duas respostas:
 
-- **Equipe entrega** / **Equipe recolhe** (o padrão): seus itens vão até o destino. Esse é o movimento "com deslocamento". Aqui você informa **onde** e **quando** — não de qual galpão, que é [decisão do roteiro](pedido-sem-galpao.md).
-- **Cliente retira** (na saída) ou **Cliente devolve** (no retorno, só em locação): o cliente vem até você. Aqui não há endereço de destino — basta dizer **em qual loja** e **em que data**.
+| Seção | Pergunta | Respostas |
+| --- | --- | --- |
+| **Saída do material** | **Quem leva o material?** | **Equipe entrega** · **Cliente retira** |
+| **Retorno do material** *(só locação)* | **Quem traz de volta?** | **Equipe recolhe** · **Cliente devolve** |
+
+- **Equipe entrega / Equipe recolhe:** seus itens vão até o cliente — ou voltam de lá. É o movimento "com deslocamento": você diz **para onde levar** (ou **de onde recolher**) e **quando** — não de qual galpão, que é [decisão do roteiro](pedido-sem-galpao.md).
+- **Cliente retira / Cliente devolve:** o cliente vem até você, na **loja** — o seu ponto de atendimento, vinculado a um galpão (veja [Lojas](../estoque/lojas.md)). Aqui não há endereço de destino: basta dizer **em qual loja** (*Onde o cliente retira?* / *Onde o cliente devolve?*) e **em que data**.
 
 {% hint style="info" %}
-Quando o cliente retira, a entrega "pela equipe" some — não há trajeto para montar. O mesmo vale para a devolução no retorno. Você só escolhe a loja e a data.
+Quando o cliente retira na loja, a entrega "pela equipe" some — não há trajeto para montar. O mesmo vale para a devolução na loja, no retorno. Você só escolhe a loja e a data (a linha mostra *Loja · horário comercial*). Na locação, escolher **Cliente retira** já sugere **Cliente devolve** — e a devolução acompanha a loja da retirada até você escolher outra. No dia, o atendimento acontece em **Logística › Minha Loja** — veja [Loja: retirada e devolução pelo cliente](../logistica/balcao.md).
 {% endhint %}
 
 {% hint style="info" %}
-Se você definiu uma **[forma de operação](../configuracoes/motores-operacionais.md#motor-de-logistica)** no Motor de Logística (só balcão ou só rota), esses botões já vêm no formato certo e ficam recolhidos em **"Operação avançada"** — abra só quando um pedido fugir do padrão. Na forma **mista** (padrão), eles ficam sempre à mão.
+Se o **Formato padrão** do [Motor de Logística](../configuracoes/motores-operacionais.md#motor-de-logistica) é **Só loja** ou **Só rota**, a pergunta nem aparece: a seção já diz o modo (*Cliente retira na loja* ou *Entrega pela equipe*), e a escolha fica em **Operação avançada**, no fim da seção — abra só quando um pedido fugir do padrão. Mudou ali? O pedido ganha o selo *"Exceção neste orçamento — sua operação é só na loja"* (ou *só por rota*). No formato **Mista** (o padrão), as perguntas ficam sempre à mão.
 {% endhint %}
 
 ## As janelas de horário
 
-Aqui está o coração da seção: a **janela** de cada movimento — a data mais a faixa de horário em que ele deve acontecer. Ao tocar no "?" ao lado de **Janela de Entrega** (ou de Retirada), o LocFlow explica os três conceitos abaixo. Os textos a seguir são exatamente os da ajuda do app.
+Aqui está o coração da seção: **quando** cada movimento acontece — a data mais a **faixa de horário**. Com a equipe levando, a linha começa como **Quando entregar?**; no retorno, **Quando recolher?**. Toque nela para abrir os campos:
+
+* **Data de Entrega** (ou **Data de Recolha**) — na locação, o calendário destaca a data do evento como referência: a saída vai no máximo até o dia do evento, e o retorno começa a partir dele (na venda, que não tem evento, o calendário fica livre);
+* **Faixa de horário** — o intervalo em que o movimento deve acontecer, escolhido em chips.
+
+Ao tocar no **?** ao lado de **Faixa de horário**, abre a ajuda **Janela Logística**, com os conceitos abaixo.
 
 ### Movimento
 
-> Entrega é quando os itens são levados ao local do evento. Retirada é quando são recolhidos após o evento. Cada movimento tem uma data e um intervalo de horário.
+> Entrega é quando os itens são levados ao local do evento. Recolha é quando são recolhidos após o evento. Cada movimento tem uma data e um intervalo de horário.
 
-### Intervalo Salvo
+### Os horários salvos {#intervalo-salvo}
 
-> Selecione um horário predefinido: o **Horário Comercial** da organização para aquele dia da semana, ou um **Período** cadastrado (ex.: Manhã, Tarde). As opções são ordenadas pelo horário de encerramento.
+Na ajuda, eles aparecem como **Intervalo Salvo**:
 
-Na prática, ao escolher "Intervalo Salvo" você vê uma lista de opções prontas. A opção de **Horário Comercial** aparece com a faixa daquele dia (por exemplo, *Horário Comercial (08:00–18:00)*) e os **Períodos** que você cadastrou (Manhã, Tarde…) aparecem logo abaixo. Se o dia escolhido cair fora do expediente, a opção de horário comercial aparece **desabilitada** como *Fora do Horário Comercial* — é o sistema te avisando que aquele dia não tem expediente.
+> Selecione um horário predefinido: o **Horário Comercial** da organização para aquele dia da semana, ou um **Período** cadastrado (ex.: Manhã, Tarde). As opções são ordenadas pelos que começam mais cedo no dia.
+
+Na prática, a faixa é uma fileira de chips: o **horário comercial** do dia escolhido (por exemplo, *Horário Comercial (08:00–18:00)*) e os **períodos** que você cadastrou (Manhã, Tarde…). Se o dia escolhido cair fora do expediente, o chip do horário comercial aparece **desabilitado** como *Fora do Horário Comercial*: havendo períodos cadastrados, a faixa vai para o primeiro deles; sem nenhum, ela vira personalizada, com um aviso de que aquele dia não tem horário comercial.
 
 {% hint style="success" %}
-**Por que isso te poupa tempo:** ao trocar a data, o LocFlow já re-seleciona a primeira janela salva disponível para o novo dia. Você cadastra seus horários uma vez (em [Horários e sazonalidades](../configuracoes/horarios-e-sazonalidades.md)) e o resto vira clique.
+**Por que isso te poupa tempo:** ao trocar a data, o LocFlow já ajusta a faixa ao horário daquele dia. Você cadastra seus horários uma vez (em [Horários e sazonalidades](../configuracoes/horarios-e-sazonalidades.md)) e o resto vira toque. Faltou um período? O chip **+ Novo período** cria um ali mesmo — nome, **Começa às**, **Termina às** e **Salvar período** — e ele já fica escolhido. (O chip aparece para quem pode editar os horários da organização.)
 {% endhint %}
 
-### Intervalo Exclusivo
+### A faixa personalizada {#intervalo-exclusivo}
 
-> Defina uma **janela personalizada**. Informe o horário **máximo** de entrega/retirada. O sistema calcula automaticamente o **início** com base no **intervalo mínimo logístico** configurado.
+Na ajuda, ela aparece como **Intervalo Exclusivo**:
 
-É a opção para quando o caso foge do padrão. Você informa só o horário-limite ("Entregar até no máximo…") e o LocFlow recua o início sozinho, usando o **intervalo mínimo logístico** que você configurou (o tempo de folga que sua operação precisa). Se quiser, depois ajusta o início manualmente.
+> Defina uma **janela personalizada**. Informe o horário **máximo** de entrega/recolha. O sistema calcula automaticamente o **início** com base no **intervalo mínimo logístico** configurado.
+
+É o chip **Personalizada**, para quando o caso foge do padrão. Você informa o limite — **Precisa estar entregue até** (ou **Precisa estar recolhido até**) — e o LocFlow sugere o **A partir de**, recuando pela folga mínima que a sua operação configurou. Depois, ajuste livremente; logo abaixo, uma linha resume o intervalo e quanto tempo de janela ele dá.
 
 {% hint style="info" %}
-Se você não tem horário comercial nem períodos cadastrados, o seletor "Salvo × Exclusivo" nem aparece — a janela já entra direto no modo exclusivo (você informa o horário-limite).
+Se você não tem horário comercial nem períodos cadastrados, só existe a **Personalizada** — a janela já entra nesse modo.
 {% endhint %}
 
 ### As validações da janela
@@ -86,22 +100,24 @@ Ainda na mesma ajuda, o LocFlow resume as regras que ele cobra de você:
 
 > A data de **entrega não pode ser posterior à data do evento**. Se entrega e evento forem **no mesmo dia** e o evento tiver horário definido, a entrega deve ser **concluída antes** do horário do evento.
 
-Além dessas, há a checagem óbvia de coerência: no intervalo exclusivo, **o início precisa ser anterior ao fim**.
+Além dessas, há a checagem óbvia de coerência: na faixa personalizada, **o início precisa ser anterior ao fim**.
 
 #### Quando o intervalo fica apertado
 
-Se você montar um intervalo exclusivo **menor** que o seu intervalo mínimo logístico, o LocFlow não te bloqueia — ele te **avisa**. Aparece a mensagem *"Intervalo mínimo não respeitado"* com duas saídas:
+Se a faixa personalizada ficar **menor** que a folga mínima da sua operação, o LocFlow não decide por você — ele pergunta. Abre o aviso **Intervalo apertado**, que lembra a folga configurada, com duas saídas:
 
-- **Aceito correr o risco** — mantém a janela apertada (você assume o risco de atraso).
-- **Definir novo intervalo** — limpa a janela para você refazer com folga.
+- **Aceito correr o risco** — mantém a faixa; fica um lembrete âmbar de que o risco de atraso foi aceito.
+- **Definir novo intervalo** — enquanto a faixa continuar curta, o orçamento não salva: ajuste os horários ou escolha outro chip.
+
+Fechar o aviso sem escolher conta como **Definir novo intervalo** — o caminho sem decisão é o seguro.
 
 {% hint style="warning" %}
 Janela apertada é uma decisão sua, não um erro. Mas é por isso que existe o aviso: uma entrega sem folga vira atraso em campo, e atraso com o cliente custa caro. Use "correr o risco" com consciência.
 {% endhint %}
 
-### Combinei a janela com o cliente?
+### Já está combinado com o cliente? {#combinado}
 
-Logo abaixo da janela há um detalhe pequeno que rende muito: o botão **"Já combinei esta janela com o cliente"**. Marcar isso diz ao LocFlow que aquele horário é um **combinado**, não só uma estimativa sua — informação que o planejamento de roteiro usa depois para tratar a parada com mais firmeza. Deixe desmarcado enquanto for só um palpite seu.
+Escolhidos o dia e a faixa, aparece a pergunta **Já está combinado com o cliente?** — **Sim** ou **Ainda não** (o padrão). Responder **Sim** diz ao LocFlow que aquele horário é um **combinado**, não só uma estimativa sua: no planejamento do roteiro a janela vira compromisso firme, e no calendário a parada aparece como combinada. Deixe em **Ainda não** enquanto for só um palpite seu.
 
 ### O que essas janelas fazem com o seu estoque
 
@@ -109,12 +125,12 @@ Vale saber: **é daqui que sai o bloqueio de estoque**. O LocFlow não olha as d
 
 | O que você preenche aqui | O que vira lá no bloqueio |
 | --- | --- |
-| Janela da **entrega** pela equipe | O **início** da janela abre o bloqueio |
-| Janela do **recolhimento** pela equipe | O **fim** da janela fecha o bloqueio |
-| **Retirada ou devolução no galpão** pelo cliente | Vale o **dia inteiro** — não há hora garantida |
-| Movimento sem horário definido | Vale o **dia inteiro** daquela data |
+| Janela da **entrega** pela equipe (o dia e a faixa) | O **início** da faixa abre o bloqueio |
+| Janela da **recolha** pela equipe (o dia e a faixa) | O **fim** da faixa fecha o bloqueio |
+| **Retirada ou devolução na loja** pelo cliente | Vale o **dia inteiro** — não há hora garantida |
+| Movimento [**a definir**](#a-definir) | Ainda não abre nem fecha nada: sem as duas pontas agendadas, a política não calcula o bloqueio, e o pedido só pode ser reservado depois que você agendar o que falta |
 
-Sobre esse período as Regras de estoque ainda somam a **folga** configurada. Por isso, definir o horário de um movimento não é burocracia: **quanto mais preciso o horário, mais apertado (e mais rentável) o bloqueio**. Uma retirada marcada para "terça, das 14h às 18h" libera o item na terça à noite; a mesma retirada sem horário trava a terça inteira.
+Sobre esse período as Regras de estoque ainda somam a **folga** configurada. Por isso, escolher a faixa com cuidado não é burocracia: **quanto mais justa a faixa, mais apertado (e mais rentável) o bloqueio**. Uma recolha marcada para "terça, das 8h às 12h" libera o item na terça à tarde; a mesma recolha das 14h às 18h, só à noite. Já a devolução do cliente na loja, na terça, trava a terça inteira — na loja não há hora garantida.
 
 {% hint style="warning" %}
 **As datas precisam fazer sentido entre si.** O material tem de sair **antes** de o evento começar e voltar **depois** de ele terminar. Se você agendar um recolhimento antes do fim do evento, o LocFlow avisa e pede correção — não deixa passar. Entenda a regra em [Duração, cobrança e bloqueio de uso](duracao-e-bloqueio.md#a-regra-que-o-locflow-cobra-de-voce).
@@ -131,23 +147,23 @@ Duas consequências que vale conhecer **antes** de remarcar:
 
 Os efeitos completos de mexer num pedido fechado — no roteiro, no estoque e no parceiro — estão em [Quando um pedido muda depois de fechado](../logistica/quando-um-pedido-muda.md#mudar-a-data).
 
-## "Ainda não sei quando" (o a definir)
+## Quando a data ainda não está combinada {#a-definir}
 
-Nem todo orçamento já nasce com data fechada. Por isso, ao definir a data de um movimento, existe a saída **"Ainda não sei"** — o movimento passa a ser lido como *"Entrega a definir"* (ou *"Recolha a definir"*), com um lembrete discreto do prazo e um **Editar** para fechar a data quando o cliente confirmar:
+Nem todo orçamento já nasce com data fechada — e não precisa. Enquanto você não escolhe a data de um movimento, ele fica **a definir**: a linha mostra a pergunta (**Quando entregar?**, **Quando recolher?**, **Quando o cliente retira?**, **Quando o cliente devolve?**) com um lembrete discreto do prazo. Não existe opção a marcar — não escolher já é o "a definir", e o **x** do campo de data desfaz uma escolha e volta a ele.
 
 | Situação | O que o LocFlow lembra |
 | --- | --- |
-| Entrega, locação | *Defina a entrega até a reserva do orçamento* |
-| Entrega, venda | *Defina a entrega até a venda do orçamento* |
-| Retirada (equipe) | *Defina a retirada até a reserva do orçamento* |
-| Retirada no galpão (locação) | *Defina a data da retirada no galpão até a reserva do orçamento* |
-| Retirada no galpão (venda) | *Defina a data da retirada no galpão até a venda do orçamento* |
-| Devolução no galpão | *Defina a data da devolução no galpão até a reserva do orçamento* |
+| Entrega pela equipe, locação | *Defina a entrega até a reserva do orçamento* |
+| Entrega pela equipe, venda | *Defina a entrega até a venda do orçamento* |
+| Recolha pela equipe | *Defina a retirada até a reserva do orçamento* |
+| Retirada na loja (locação) | *Defina a data da retirada na loja até a reserva do orçamento* |
+| Retirada na loja (venda) | *Defina a data da retirada na loja até a venda do orçamento* |
+| Devolução na loja | *Defina a data da devolução na loja até a reserva do orçamento* |
 
-Em outras palavras: você pode mandar o orçamento para o cliente **sem** a data ainda fechada, mas precisa defini-la **antes de ganhar o pedido** (reservar, na locação; vender, na venda). O sistema te cobra na hora certa — não antes.
+Em outras palavras: você pode mandar o orçamento para o cliente **sem** a data fechada, mas precisa defini-la **antes de ganhar o pedido** (reservar, na locação; vender, na venda). O sistema te cobra na hora certa — não antes: ao reservar ou vender, se faltar, o campo abre sozinho com o aviso âmbar do que falta (por exemplo, *"Informe o dia e a janela de horário da entrega."*).
 
 {% hint style="success" %}
-**Para quem está começando:** não trave seu orçamento esperando o cliente decidir a data. Deixe "ainda não sei", envie a proposta e refine quando ele confirmar. O prazo só aperta no fechamento.
+**Para quem está começando:** não trave seu orçamento esperando o cliente decidir a data. Deixe a data em aberto, envie a proposta e preencha quando ele confirmar. O prazo só aperta no fechamento.
 {% endhint %}
 
 ## De onde sai o material {#de-onde-sai}
@@ -158,7 +174,7 @@ O orçamento **não escolhe galpão**. Ele responde se a empresa consegue atende
 
 Ao conferir a disponibilidade, o LocFlow olha o estoque da **empresa**, não o de um galpão só. Um pedido de 200 com 180 num galpão e 20 noutro é atendido — e o roteiro passa nos dois para carregar.
 
-Quando seus galpões **conferem o raio de entrega**, a conta fica mais justa: um pedido com entrega conta só com os galpões que **alcançam o endereço** dele. Cem cadeiras no Norte e cem no Sul não viram 200 para um cliente que só o Norte alcança. Os avisos do orçamento, a regra para quem não confere o raio e o que muda com o bloqueio de estoque ligado ou desligado estão em [O pedido não escolhe galpão](pedido-sem-galpao.md).
+Quando seus galpões **conferem o raio de entrega**, a conta fica mais justa: um pedido com entrega conta só com os galpões que **alcançam o endereço** dele. Cem cadeiras no Norte e cem no Sul não viram 200 para um cliente que só o Norte alcança. Quando o **cliente retira na loja**, conta o que está ao alcance daquela loja — o estoque dela ou, se ela não guarda estoque, o do galpão que a abastece. Os avisos do orçamento, a regra para quem não confere o raio e o que muda com o bloqueio de estoque ligado ou desligado estão em [O pedido não escolhe galpão](pedido-sem-galpao.md).
 
 {% hint style="info" %}
 **Como isso fica na rua.** No planejamento, o roteiro declara de quais galpões sai e onde descarrega na volta; ao salvar, o LocFlow confere o estoque de cada um e reparte a carga. Em cada galpão, o motorista registra o que carregou ali — e é por isso que o estoque de cada galpão baixa pelo que de fato saiu dele. Veja [Galpões da rota](../logistica/galpoes-da-rota.md) e [Carga e descarga nos galpões](../logistica/carga-e-descarga-nos-galpoes.md).
@@ -170,7 +186,7 @@ Quando seus galpões **conferem o raio de entrega**, a conta fica mais justa: um
 
 ## O recolhimento no mesmo endereço (locação)
 
-Na locação, o recolhimento costuma ser no **mesmo lugar** da entrega. Por isso, quando a sua equipe entrega **e** recolhe, o bloco do retorno já vem com **"Mesmo endereço da entrega"** ligado: o endereço não aparece de novo, e você só define **quando** buscar.
+Na locação, o recolhimento costuma ser no **mesmo lugar** da entrega. Por isso, quando a sua equipe entrega **e** recolhe, o **Retorno do material** já vem com **"Mesmo endereço da entrega"** ligado: o endereço não aparece de novo, e você só define **quando recolher**.
 
 Desligue a opção quando o recolhimento for em outro lugar: o retorno ganha um endereço próprio, que começa como uma cópia do endereço da entrega, só para este pedido.
 
@@ -182,25 +198,25 @@ Se o cliente **retira na loja** (não há entrega pela equipe), não há o que a
 
 | Seu perfil | Como aproveitar |
 | --- | --- |
-| **Autônomo / pequeno** | Um galpão, datas no "ainda não sei" até o cliente confirmar, janela no Intervalo Salvo. O sistema escolhe a janela por você. |
-| **Médio** | Vários galpões com raios bem cadastrados, períodos do dia (Manhã/Tarde) para padronizar janelas, e o "já combinei com o cliente" para o roteiro confiar nos horários. |
-| **Grande** | O orçamento promete com os galpões que alcançam cada endereço, e o roteiro escolhe de onde sai; intervalos exclusivos para casos especiais; o intervalo mínimo logístico protege a operação de janelas apertadas em escala. |
+| **Autônomo / pequeno** | Um galpão, datas em aberto até o cliente confirmar, faixa pelo horário comercial. O sistema escolhe a faixa por você. |
+| **Médio** | Vários galpões com raios bem cadastrados, períodos do dia (Manhã/Tarde) para padronizar as faixas, e o *Já está combinado com o cliente?* respondido para o roteiro confiar nos horários. |
+| **Grande** | O orçamento promete com os galpões que alcançam cada endereço, e o roteiro escolhe de onde sai; faixas personalizadas para casos especiais e a folga mínima protegendo a operação de janelas apertadas em escala. |
 
 ## Situações reais
 
-**"Vendi um lote de cadeiras usadas."** Orçamento de **venda**: só há o bloco de **entrega**. Escolha o destino e a data — de qual galpão sai fica para o roteiro. Sem retorno — o item sai em definitivo.
+**"Vendi um lote de cadeiras usadas."** Orçamento de **venda**: só há a **Saída do material**. Escolha o destino e a data — de qual galpão sai fica para o roteiro. Sem retorno — o item sai em definitivo.
 
-**"Aluguel de palco, o cliente busca e devolve."** Escolha **Cliente retira** e **Cliente devolve**. Some o endereço de destino dos dois lados; você só informa a loja e as datas de retirada e devolução.
+**"Aluguel de palco, o cliente busca e devolve na loja."** Em **Quem leva o material?**, escolha **Cliente retira** — o retorno já vira **Cliente devolve**. Some o endereço de destino dos dois lados; você só informa a loja e as datas de retirada e devolução.
 
-**"Entrega e recolhimento no mesmo endereço."** Deixe **"Mesmo endereço da entrega"** ligado (o padrão na locação). Mexa só na data/janela do recolhimento.
+**"Entrega e recolhimento no mesmo endereço."** Deixe **"Mesmo endereço da entrega"** ligado (o padrão na locação). Mexa só no **quando recolher**.
 
-**"O cliente ainda não decidiu a data."** Desligue **"Você sabe quando?"** nos movimentos. Envie o orçamento; defina as datas antes de **reservar** (locação) ou **vender** (venda).
+**"O cliente ainda não decidiu a data."** Não escolha a data dos movimentos — eles ficam **a definir**. Envie o orçamento; defina as datas antes de **reservar** (locação) ou **vender** (venda).
 
 **"O endereço ficou longe e nenhum galpão atende."** Confira o ponto do endereço no mapa. Se estiver certo, talvez seja o caso de ampliar o raio de um galpão — veja [O pedido não escolhe galpão](pedido-sem-galpao.md#como-a-tela-avisa).
 
 ## Próximo passo
 
-- [Criando um orçamento](criando-um-orcamento.md) — a seção de movimentos no contexto do orçamento inteiro.
+- [Criando um orçamento](criando-um-orcamento.md) — os movimentos no contexto do orçamento inteiro.
 - [O pedido não escolhe galpão](pedido-sem-galpao.md) — a promessa com os galpões que alcançam o endereço.
 - [Galpões e disponibilidade](../estoque/galpoes-e-disponibilidade.md) — cadastrar raio e endereço dos seus galpões.
 - [Horários e sazonalidades](../configuracoes/horarios-e-sazonalidades.md) — montar o horário comercial e os períodos do dia.
