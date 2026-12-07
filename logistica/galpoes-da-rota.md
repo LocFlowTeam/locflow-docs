@@ -145,10 +145,12 @@ A linha da carga diz, por exemplo: *"O ajuste de 20 unidades de Cadeira Tiffany 
 
 Dá para ajustar as quantidades dos galpões por onde a equipe **ainda não passou**, na carga e no que volta. O galpão de onde ela já saiu aparece como **"Já carregado"**, e o galpão onde ela já descarregou aparece como **"Já descarregado"**. Nenhum dos dois muda.
 
-Ao salvar, o sistema confere de novo se os galpões da rota têm o material para tudo. Se não tiverem, a falta aparece, como em qualquer edição. A carga de um pedido novo nunca vai para um galpão de onde a equipe já saiu.
+Ao salvar, o sistema confere de novo se os galpões da rota têm o material para tudo. Se não tiverem, a falta aparece, como em qualquer edição — e, como em qualquer edição, ela **avisa sem impedir o salvar** (veja [Ao salvar: a falta avisa](#ao-salvar)). A carga de um pedido novo nunca vai para um galpão de onde a equipe já saiu.
+
+É o que deixa **acrescentar a entrega de outro pedido a uma rota que já está na rua**. Se nenhum galpão por onde a equipe ainda vai passar carrega o material dele, o aviso âmbar diz, por pedido, o que o veículo precisa levar — por exemplo: *"O veículo precisa levar 3 unidades de Cadeira para o pedido ORC-12: elas não são carregadas em nenhum galpão desta rota."* O roteiro salva; **confira esse material com a equipe** antes de seguir.
 
 {% hint style="warning" %}
-**Depois que a equipe saiu, a rota não ganha outro galpão.** Se algo falta num roteiro já em andamento, o app diz: *"A equipe já saiu: a rota não ganha outro galpão. Tire da rota o pedido que falta."*
+**Depois que a equipe saiu, a rota não ganha outro galpão.** Não dá para mandar a equipe de volta a um galpão para carregar o que falta. Por isso, com a rota na rua, a linha da carga não sugere **Carregar no …** e diz: *"A equipe já saiu: a rota não ganha outro galpão. Tire da rota o pedido que falta."* Se o veículo já leva o material, siga; se não leva, tire o pedido da rota e planeje-o em outro roteiro.
 {% endhint %}
 
 ## Quando os galpões escolhidos não têm o material {#falta}
@@ -157,12 +159,15 @@ A linha da carga diz o que falta, e **Ver o que falta** abre o detalhe por pedid
 
 Material sem estoque registrado em nenhum galpão que atende o pedido é um aviso, não uma trava: veja [Saldo negativo sem cadastro](../estoque/saldo-negativo-sem-cadastro.md).
 
-### Ao salvar: recusa ou aviso
+### Ao salvar: a falta avisa {#ao-salvar}
 
-Vale a mesma chave do orçamento, **"Bloquear orçamento sem estoque"** (em Regras de estoque):
+A falta de material nos galpões da rota **não impede salvar o roteiro**. A linha da carga fica **âmbar**, o roteiro salva e a mensagem diz **"Roteiro … criado, com aviso de estoque"** (ou *"Roteiro atualizado, com aviso de estoque"*). O aviso diz de qual pedido é a falta e o que fazer. Quando quem deixou o material sem galpão foi um ajuste seu, ele diz *"O ajuste deixou material sem galpão: deixe o sistema repartir ou escolha outro galpão."*
 
-* **Ligada:** com falta confirmada pelo estoque, o roteiro **não salva**. O app volta às paradas, com a linha da carga mostrando a falta: *"Os galpões da rota não têm o material"*. Quando quem deixou o material sem galpão foi um ajuste seu, o aviso é *"O ajuste deixou material sem galpão — Deixe o sistema repartir ou escolha outro galpão."*
-* **Desligada:** o roteiro salva, e a mensagem diz **"Roteiro … criado, com aviso de estoque"** (ou *"Roteiro atualizado, com aviso de estoque"*).
+Isso vale com a chave **"Bloquear orçamento sem estoque"** (em Regras de estoque) ligada ou desligada. A chave continua valendo para **orçamentos e reservas novas**: um pedido sem estoque continua sendo recusado na hora de reservar. Veja [Bloquear ou permitir orçamento sem estoque](../estoque/galpoes-e-disponibilidade.md#bloquear-ou-permitir-orcamento-sem-estoque).
+
+{% hint style="info" %}
+**No aplicativo 4.0.0 do celular**, a ajuda do **?** da carga da rota ainda diz que a falta impede salvar. O salvar funciona normalmente; o texto se corrige quando você atualiza o aplicativo.
+{% endhint %}
 
 A **capacidade** do veículo nunca impede salvar: ela só avisa, e a decisão de sair é sua.
 

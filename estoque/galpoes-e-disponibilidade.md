@@ -112,6 +112,8 @@ Nas mesmas Regras de estoque existe uma chave que decide **o que acontece quando
 - **Ligada (padrão):** o LocFlow **não deixa fechar** um orçamento se algum item não tem estoque disponível na janela de bloqueio. É a regra da casa "não aluga o que não tem" — segura, recomendada para a maioria.
 - **Desligada:** você **permite** fechar mesmo sem estoque cheio — mas de forma **controlada**, não ilimitada.
 
+A chave vale para **orçamentos e reservas**. No roteiro, a falta de material nos galpões da rota **só avisa**, com a chave ligada ou desligada. Veja [Galpões da rota](../logistica/galpoes-da-rota.md#ao-salvar).
+
 {% hint style="warning" %}
 **Desligar cobra um termo de responsabilidade.** Com a chave desligada, o app passa a pedir, no fechamento do pedido, que você **assuma explicitamente** o compromisso de suprir o que falta. Não é uma formalidade: é o momento em que você declara que consegue comprar, sublocar ou remanejar o material a tempo. Se não consegue, o lugar de resolver isso é antes — mantendo a chave ligada.
 {% endhint %}
