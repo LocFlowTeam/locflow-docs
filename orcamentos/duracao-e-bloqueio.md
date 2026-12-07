@@ -57,11 +57,11 @@ A **janela de bloqueio de uso** é o período em que os itens ficam reservados *
 O cartão nasce **retraído**: uma faixa com o intervalo — por exemplo, *12/09/2026 → 15/09/2026* — e de onde ele vem (*política do estoque* ou *ajuste manual*), com o botão **Ajustar**. Você quase nunca precisa mexer: os campos já vêm **calculados pela política da sua locadora**. Aberto, são quatro — **A partir de** / **Até** (datas) e **Hora de início** / **Hora de fim** (opcionais). Sem horário, vale o dia inteiro.
 
 {% hint style="info" %}
-O **?** da própria tela resume assim (e mostra a política atual, com um atalho para o Motor de Estoque para quem pode ajustá-la):
+O **?** da própria tela resume assim (e mostra a política atual, com um atalho para as Regras de estoque para quem pode ajustá-la):
 
 > O período em que os itens ficam destinados ao uso exclusivo deste cliente — quando o uso começa a contar e quando termina. Não é o bloqueio total do estoque: sobre esta base, o estoque ainda soma o tempo de preparo para o material ficar disponível de novo.
 >
-> Os campos vêm pré-preenchidos pela política da sua locadora. Você pode ajustar aqui para este orçamento específico, ou alterar a política padrão no Motor de Estoque.
+> Os campos vêm pré-preenchidos pela política da sua locadora. Você pode ajustar aqui para este orçamento específico, ou alterar a política padrão em Regras de estoque.
 >
 > É este período que aparece como **"Bloqueio de uso"** na fatura de locação do cliente.
 {% endhint %}
@@ -95,15 +95,15 @@ Isso é proposital, não excesso de zelo. Se o cliente combinou devolver "na seg
 
 Voltar ao galpão não é o mesmo que estar pronto para sair de novo. Depois do retorno ainda vêm conferência, limpeza e eventual manutenção — o **preparo**.
 
-No **Motor de Estoque** existe um campo de **tempo de preparo**, em minutos, e ele tem efeito real no cálculo. Funciona como um **piso**: vale para os produtos que não têm um tempo de manutenção próprio cadastrado (quando o produto tem o seu, o dele vence). Enquanto o preparo corre, o item ainda **não conta como disponível** — é isso que faz a data em que ele "reaparece" na previsão ser um pouco depois do retorno físico.
+Em **Regras de estoque** existe um campo de **tempo de preparo**, em minutos, e ele tem efeito real no cálculo. Funciona como um **piso**: vale para os produtos que não têm um tempo de manutenção próprio cadastrado (quando o produto tem o seu, o dele vence). Enquanto o preparo corre, o item ainda **não conta como disponível** — é isso que faz a data em que ele "reaparece" na previsão ser um pouco depois do retorno físico.
 
 {% hint style="info" %}
-Quer ver esse efeito na prática? Na previsão do estoque, em **Quem está segurando**, o período de cada pedido vai da entrega até a **liberação** — o retorno mais o preparo. Veja [O estoque de agora e a previsão](../estoque/posicao-e-previsao.md#quem-esta-segurando).
+Quer ver esse efeito na prática? Na previsão do estoque, em **Quem segura**, o período de cada pedido vai da entrega até a **liberação** — o retorno mais o preparo. Veja [O estoque de agora e a previsão](../estoque/posicao-e-previsao.md#quem-esta-segurando).
 {% endhint %}
 
 ## Política de bloqueio {#politica-de-bloqueio}
 
-Quem decide **quanta folga** o bloqueio ganha em volta da operação é a sua política, configurada no **Motor de Estoque** (veja [Motores operacionais](../configuracoes/motores-operacionais.md#motor-de-estoque)). Você escolhe uma vez e ela vale como padrão para todo orçamento de locação. São **duas** opções:
+Quem decide **quanta folga** o bloqueio ganha em volta da operação é a sua política, configurada em **Regras de estoque** (veja [Motores operacionais](../configuracoes/motores-operacionais.md#motor-de-estoque)). Você escolhe uma vez e ela vale como padrão para todo orçamento de locação. São **duas** opções:
 
 | Política | O que ela faz | Quando usar |
 | --- | --- | --- |
@@ -266,14 +266,14 @@ Bloqueio   →  sexta 07:00  ..  segunda, fim do dia   (−60 min de equipe / +0
 {% endhint %}
 
 {% hint style="info" %}
-**De onde vêm as folgas:** as quatro (equipe antes/depois, cliente antes/depois) são definidas no **Motor de Estoque**, junto da política. Mudou ali, muda em todos os orçamentos novos — exceto os que você ajustou manualmente.
+**De onde vêm as folgas:** as quatro (equipe antes/depois, cliente antes/depois) são definidas em **Regras de estoque**, junto da política. Mudou ali, muda em todos os orçamentos novos — exceto os que você ajustou manualmente.
 {% endhint %}
 
 ## Situações reais
 
 - **Locação de 3 dias cobrada como uma diária.** Você liga "Cobrar mais de um aluguel" e, dentro dele, "Com cálculo por diária". O selo mostra ×3 e o valor dos itens triplica — sem você fazer conta.
 - **"O item some da disponibilidade antes de o evento começar."** Está certo. Ele sai do galpão na véspera para a montagem — e a partir daí não está disponível para mais ninguém, mesmo que o evento só comece amanhã.
-- **"O item continua bloqueado depois da devolução."** É o **preparo**: conferência e limpeza antes de ele contar como disponível de novo. Para encurtar, ajuste o tempo de preparo no Motor de Estoque.
+- **"O item continua bloqueado depois da devolução."** É o **preparo**: conferência e limpeza antes de ele contar como disponível de novo. Para encurtar, ajuste o tempo de preparo em Regras de estoque.
 - **Cliente VIP precisa do palco por uma semana extra.** Em vez de mudar a política para todo mundo, **estique** a janela só naquele orçamento. O ajuste manual vence a política — e esticar sempre é aceito.
 - **"Tentei encurtar a janela e o sistema não deixou."** Porque ela ficaria menor que o vai e volta real do material. Se a operação mudou de verdade, ajuste as datas de entrega e recolhimento — o bloqueio acompanha sozinho.
 - **Cliente busca sexta e devolve segunda, na loja.** As duas pontas são dele, então valem os dias inteiros: o bloqueio vai do começo de sexta ao fim de segunda. Se parece muito, é porque é — mas é o preço de não ter hora garantida: na loja, o orçamento marca o dia, não o horário. Quando a sua equipe leva e recolhe, com faixa de horário, a janela aperta sozinha.
@@ -282,6 +282,6 @@ Bloqueio   →  sexta 07:00  ..  segunda, fim do dia   (−60 min de equipe / +0
 
 - Configure a sua política e as folgas em [Motores operacionais](../configuracoes/motores-operacionais.md#motor-de-estoque).
 - Veja como o bloqueio afeta o que você pode prometer em [Galpões e disponibilidade](../estoque/galpoes-e-disponibilidade.md).
-- Entenda de onde saem as datas da operação em [Movimentos, janelas e galpão de origem](movimentos-e-janelas.md).
+- Entenda de onde saem as datas da operação em [Movimentos e janelas](movimentos-e-janelas.md).
 - Monte uma proposta do início ao fim em [Criando um orçamento](criando-um-orcamento.md).
 - Entenda as duas modalidades em [Locação e venda](../conceitos/locacao-e-venda.md).

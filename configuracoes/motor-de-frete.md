@@ -28,7 +28,7 @@ Texto de ajuda do próprio app (tela do motor):
 Por que "pior cenário"? Porque, na hora do orçamento, você ainda não sabe se aquele veículo vai sair só para esse cliente ou cheio de outras entregas. O motor assume o caso mais caro — ida e volta dedicadas — para **nunca subfaturar o transporte**. Quando o roteiro for de fato planejado, depois do pedido ganho, o LocFlow otimiza a logística de verdade; mas o **preço** que o cliente vê nasce dessa estimativa conservadora.
 
 {% hint style="info" %}
-**Pedido servido por mais de um galpão?** Quando parte do material sai de **galpões de apoio**, os quilômetros e os minutos da Rota Estimada **já incluem** as paradas nesses galpões para buscar (e, na volta, devolver) o material — o frete cobra o caminho que a equipe percorre de verdade. Veja [Um pedido pode somar o estoque de vários galpões](../orcamentos/movimentos-e-janelas.md#varios-galpoes).
+**De qual galpão parte a Rota Estimada?** O orçamento não escolhe galpão: a estimativa parte do galpão **mais próximo do endereço do cliente** entre os que o atendem e estão marcados como **ponto de partida de roteiros**. De quais galpões o material sai de fato — um ou vários — é decisão do [roteiro](../logistica/galpoes-da-rota.md), depois do pedido ganho. Veja [O pedido não escolhe galpão](../orcamentos/pedido-sem-galpao.md).
 {% endhint %}
 
 ### Por que "2 viagens" num aluguel {#por-que-2-viagens-num-aluguel}
@@ -301,7 +301,7 @@ Na prática: você edita à vontade em **rascunho**, simula, e só quando **publ
 ## Próximo passo {#proximo-passo}
 
 - Veja onde o resultado aparece no orçamento em [Valores: acréscimos, frete e descontos](../orcamentos/valores.md).
-- Entenda os movimentos que geram as viagens em [Movimentos, janelas e galpão de origem](../orcamentos/movimentos-e-janelas.md).
+- Entenda os movimentos que geram as viagens em [Movimentos e janelas](../orcamentos/movimentos-e-janelas.md).
 - Ligue o motor junto dos outros em [Motores operacionais](motores-operacionais.md).
 - Dê um motor a cada fornecedor de frete em [Motor de Frete por detentor](motor-de-frete-detentor.md).
 - Cadastre épocas e períodos do dia para os gatilhos temporais em [Horários e sazonalidades](horarios-e-sazonalidades.md).

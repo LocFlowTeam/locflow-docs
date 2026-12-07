@@ -30,6 +30,10 @@ flowchart LR
     CHK --> CON[Conferido<br/>pedido encerra a volta]
 ```
 
+{% hint style="info" %}
+**Com mais de um galpão, a conferência fica onde o material desceu.** O retorno espera a conferência no galpão em que a equipe o descarregou. O nome do galpão aparece no cabeçalho de cada retorno e, na fila, numa coluna **Galpão**. Veja [Carga e descarga nos galpões](carga-e-descarga-nos-galpoes.md#conferencia).
+{% endhint %}
+
 ### Ver a fila por roteiro
 
 Quando o material chegou num **roteiro** (a equipe foi buscar), a fila oferece duas formas de olhar: **por orçamento** (um cartão por pedido, na ordem de chegada) ou **por roteiro** — cada grupo é o veículo que voltou, com o condutor, a hora em que chegou ao galpão e o que trouxe ("3 retiradas · 1 entrega pulada"). Assim quem descarrega um caminhão confere tudo o que desceu dele de uma vez. A escolha fica guardada para a próxima visita. O que o cliente devolveu na **loja** aparece por último, em "Sem roteiro".

@@ -120,17 +120,21 @@ Quando um veículo é selecionado, o app verifica a **vistoria**:
 
 Na revisão final, o motorista toca em **Concluir preparo** — e a rota está pronta para sair.
 
-### Sair do galpão
+### Sair do galpão {#sair-do-galpao}
 
 Pronto para partir, o app mostra a **carga a carregar** (o consolidado das entregas da rota) para a equipe conferir item a item, e o botão **Registrar saída do galpão**. Ao registrar a saída, os movimentos passam a ficar **em trânsito**.
+
+{% hint style="info" %}
+**Rota com mais de um galpão.** Quando o roteiro carrega em vários galpões, o galpão de partida mostra só o que sai dali (**Registrar carga em {galpão}**), e cada outro galpão de carga toma a tela na vez dele, antes dos clientes, com **Confirmar carga e sair**. Veja [Carga e descarga nos galpões](carga-e-descarga-nos-galpoes.md).
+{% endhint %}
 
 {% hint style="warning" %}
 A saída usa o GPS. Se você registrar **longe do galpão** (fora do raio) ou com localização simulada, o app pede para **confirmar o motivo** antes de prosseguir — fica no histórico da operação.
 {% endhint %}
 
-### Coletar em outro galpão no caminho <a id="galpao-de-apoio"></a>
+### Carregar em outro galpão no caminho <a id="galpao-de-apoio"></a>
 
-Quando o roteiro leva material de **mais de um galpão**, a passagem pelo galpão de apoio é uma **parada própria**, antes dos clientes: **Carregar em (galpão)**. O motorista confere item a item o que está subindo no veículo e toca em **Registrar carga em (galpão)** — com a mesma checagem de localização da saída (longe do galpão, o app pede o motivo). É esse registro que **baixa o estoque do galpão certo**. Se não houver nada a carregar ali, dá para seguir com **Continuar sem carregar aqui**.
+Quando o roteiro carrega em **mais de um galpão**, a passagem por cada outro galpão de carga é uma **parada própria**, antes dos clientes que dependem dele: **Carregar em (galpão)**. O motorista confere item a item o que está subindo no veículo e toca em **Confirmar carga e sair** — um toque só registra a carga e a saída, com a mesma checagem de localização da saída (longe do galpão, o app pede o motivo). É esse registro que **baixa o estoque do galpão certo**. Se não houver nada a carregar ali, dá para seguir com **Continuar sem carregar aqui**. O passo a passo está em [Carga e descarga nos galpões](carga-e-descarga-nos-galpoes.md#no-caminho).
 
 E se a quantidade carregada **não bater com a planejada**? Quem decide é a sua operação, em **Ajustes › Motores › Logística › No galpão** (*Carga diferente do planejado*):
 
@@ -332,6 +336,8 @@ Cada parada tem uma conversa com a equipe: o botão de **comentários**, no cant
 ### Voltar ao galpão
 
 Cumpridas as paradas, o app conduz o **retorno ao galpão**, mostrando a **carga de retorno** (o que volta — itens não entregues ou retirados de locação). Registrada a volta, a execução está **concluída** — e, com ela, fecham os comentários das paradas.
+
+Quando o roteiro foi planejado com os galpões da rota e volta com material a bordo, a última parada é a **descarga**, no galpão onde a viagem termina — o último galpão de chegada do roteiro (sem nenhum escolhido, o de partida). Confira o que voltou e toque em **Confirmar descarga e concluir** — o mesmo toque registra a descarga e o retorno. Se o roteiro descarrega em outros galpões antes, o app leva a equipe até eles primeiro. Veja [Carga e descarga nos galpões](carga-e-descarga-nos-galpoes.md#de-volta).
 
 ## Por porte: do simples ao escalável
 

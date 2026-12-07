@@ -76,6 +76,17 @@ Um estoque fica **sem cadastro** quando está **zerado e nunca teve uma entrada 
 **Contagem não forma patrimônio.** O estoque que nasceu de uma contagem passa a valer em unidades, mas fica sem **valor de compra** — e o [Patrimônio](patrimonio.md) só soma o que entrou com custo. Para o seu material aparecer com valor, registre a entrada.
 {% endhint %}
 
+Uma **entrada** ou uma **contagem** registra o produto naquele local. Até lá:
+
+* as saídas que o **próprio pedido** faz — a entrega, a carga do roteiro, a venda — são registradas mesmo assim, e o saldo daquele local pode ficar **negativo**;
+* as saídas lançadas **à mão** (dar baixa, avaria, saída, envio para reparo) são recusadas, com a explicação: *"Este produto ainda não tem estoque registrado neste local. Registre a entrada ou faça uma contagem antes de lançar esta saída."*
+
+Por que é assim, o aviso no sino quando outro galpão do pedido conhece o produto e como acertar o saldo: veja [Saldo negativo sem cadastro](saldo-negativo-sem-cadastro.md).
+
+{% hint style="info" %}
+**Com mais de um galpão**, o painel mostra a empresa inteira (**Empresa**) ou um galpão de cada vez — e, no galpão, o que ele vai ter depois dos roteiros em aberto. Veja [Estoque por galpão e previsão pelos roteiros](estoque-por-galpao.md).
+{% endhint %}
+
 {% hint style="info" %}
 **No orçamento, a mesma régua.** O carrinho só diz que o estoque de um kit não está cadastrado quando algum item do kit realmente não está. E, quando o app não consegue ler o estoque — sem internet, ou para quem vende sem permissão de ver estoque —, a linha diz **Estoque não lido**, sem acusar falta de cadastro e sem impedir o salvar: quem decide se falta material é o sistema, na hora de gravar.
 {% endhint %}
@@ -107,9 +118,9 @@ Na Visão geral, o bloco **Disponibilidade na janela · aluguel** desenha quanto
 
 **O dia mais apertado da janela é o que manda.** A curva é desenhada por dia: um dia ocupado por poucas horas aparece como ocupado — melhor sobrar cautela do que prometer demais.
 
-### Quem está segurando {#quem-esta-segurando}
+### Quem segura {#quem-esta-segurando}
 
-A curva diz **quanto** sobra; ela não diz **de quem** é o compromisso. Para isso, toque em **Quem está segurando**, ao lado do gráfico. A mesma folha aparece no orçamento, quando você confere a disponibilidade de um item do carrinho.
+A curva diz **quanto** sobra; ela não diz **de quem** é o compromisso. Para isso, toque em **Ver quem segura**, ao lado do gráfico. A mesma folha aparece no orçamento, quando você confere a disponibilidade de um item do carrinho.
 
 Cada produto vem num cartão com:
 
@@ -119,7 +130,7 @@ Cada produto vem num cartão com:
 - a lista de quem segura, cada um com a quantidade e o período (*14/09 → 18/09*). Toque no código de um orçamento para abri-lo na hora. **Manutenção programada** é material na bancada; **Reserva de parceria** é material reservado para uma operação de parceria.
 
 {% hint style="info" %}
-**O período vai da entrega até a liberação** — o retorno **mais** o preparo. O preparo é o que você definiu no cadastro do produto, no cartão **Manutenção e giro** (*Precisa de preparo no retorno?* e o tempo de preparo), ou, para produtos sem tempo próprio, o **Tempo mínimo de preparo** do Motor de Estoque. Por isso a previsão pode ser mais conservadora que a simples data de devolução: ela protege você de prometer um item que ainda estará sendo revisado.
+**O período vai da entrega até a liberação** — o retorno **mais** o preparo. O preparo é o que você definiu no cadastro do produto, no cartão **Manutenção e giro** (*Precisa de preparo no retorno?* e o tempo de preparo), ou, para produtos sem tempo próprio, o **Tempo mínimo de preparo** das Regras de estoque. Por isso a previsão pode ser mais conservadora que a simples data de devolução: ela protege você de prometer um item que ainda estará sendo revisado.
 {% endhint %}
 
 A previsão **não** é o mesmo número que aparece ao montar um orçamento: lá o cálculo olha a **janela de bloqueio** daquele evento — veja [Galpões e disponibilidade](galpoes-e-disponibilidade.md).

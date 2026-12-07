@@ -74,7 +74,7 @@ A faixa de indicadores pode ser **recolhida**. Recolhida, ela vira uma linha de 
 O gráfico de quanto sobra **em cada dia** do período, já descontando as reservas. Ele fala só de **aluguel**, porque o material de venda sai e não volta, e segue o recorte do topo: no **Agora** ele mostra só o dia de hoje; escolha **Próximos 14 dias** ou um período para ver os dias seguintes. Ali você:
 
 * escolhe **um produto** para ver a linha só dele — ou **dois ou mais**, e o gráfico vira uma **grade** com um item por linha e um dia por coluna;
-* toca em **Quem está segurando** para ver **quais pedidos** ocupam o material naquele período.
+* toca em **Ver quem segura** para ver **quais pedidos** ocupam o material naquele período.
 
 O passo a passo está em [Prever](posicao-e-previsao.md#prever).
 
@@ -126,7 +126,7 @@ Quanto vale o material: o **valor hoje**, que considera o desgaste, e o **valor 
 ## O que mora fora do painel
 
 * **Galpões** e **Lojas** são cadastros — ficam no menu **Estoque** (e também em **Operar › Cadastro e regras**). Veja [Galpões e disponibilidade](galpoes-e-disponibilidade.md) e [Lojas](lojas.md).
-* **Regras de estoque** é política — mora no Motor de Estoque, em **Ajustes › Motores**.
+* **Regras de estoque** é política — mora em **Ajustes › Motores › Regras de estoque**.
 * **Transferências**, **Conferência**, **Manutenção** e **Quarentena** são **filas de trabalho** e têm tela própria no menu Estoque. Veja [Transferências](transferencias.md), [Manutenção](manutencao.md) e [Quarentena](quarentena.md).
 
 {% hint style="info" %}

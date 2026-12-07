@@ -179,7 +179,7 @@ Em cada pedido **ganho e não finalizado**, na hora:
 Quando o **lugar** está de fato errado no cadastro — o número da chácara é 340, não 34; o pino ficou no meio da rodovia. Aí você **quer** que todos os pedidos vivos apontem para o lugar certo. Só lembre de, depois:
 
 1. Abrir cada **roteiro desatualizado** e salvar a edição (é o que destrava a execução).
-2. Conferir o **galpão de origem** dos pedidos afetados, se a distância mudou bastante — veja [Movimentos, janelas e galpão de origem](movimentos-e-janelas.md).
+2. Conferir se os **galpões da rota** ainda alcançam o endereço corrigido, se a distância mudou bastante — veja [Galpões da rota](../logistica/galpoes-da-rota.md#alcance).
 
 Entenda a cadeia completa em [Quando um pedido muda depois de fechado](../logistica/quando-um-pedido-muda.md#mudar-o-endereco).
 

@@ -91,7 +91,7 @@ Um mapa rápido; os detalhes de cada linha vêm logo abaixo.
 | Data ou janela de **retirada / devolução** | **Sim** | **Sim** — o mesmo | Não |
 | **Itens** (o que vai ou volta) | **Sim** | **Sim** — reserva o acréscimo, libera o excedente | **Sim** — a fatura acompanha |
 | **Endereço** de entrega ou de retirada | **Sim** | Não | Só se mudar o frete |
-| **Quem leva / de onde sai** (loja, troca de galpão) | **Sim** | **Sim** — na troca de galpão, libera lá e reserva aqui | Não |
+| **Quem leva** (a equipe ou o cliente, na loja) | **Sim** | **Sim** — a reserva é refeita | Não |
 | **Valor, desconto ou frete** | **Não** | Não | **Sim** — ajusta a **fatura** |
 
 ### Mudar a data ou a janela {#mudar-a-data}
@@ -99,7 +99,7 @@ Um mapa rápido; os detalhes de cada linha vêm logo abaixo.
 É a mudança mais comum — e a que tem mais efeitos escondidos.
 
 * **O roteiro** que contém aquela parada fica **desatualizado** (motivo *data* ou *horário*).
-* **O bloqueio de estoque é recalculado** sobre as datas novas: o item deixa de ficar preso na semana antiga e passa a ficar preso na nova. Ele **não** fica congelado no que valia no dia do fechamento. Veja [Movimentos, janelas e galpão de origem](../orcamentos/movimentos-e-janelas.md#o-que-essas-janelas-fazem-com-o-seu-estoque).
+* **O bloqueio de estoque é recalculado** sobre as datas novas: o item deixa de ficar preso na semana antiga e passa a ficar preso na nova. Ele **não** fica congelado no que valia no dia do fechamento. Veja [Movimentos e janelas](../orcamentos/movimentos-e-janelas.md#o-que-essas-janelas-fazem-com-o-seu-estoque).
 * **A edição pode simplesmente não passar** se a data nova cair numa janela mais disputada — veja [A edição pode ser recusada](#edicao-recusada).
 
 {% hint style="warning" %}
@@ -139,17 +139,20 @@ Só que há **duas formas** de mudar o endereço, e elas têm alcances muito dif
 **O endereço salvo é uma referência, não uma cópia.** O pedido não guarda o endereço: guarda o **atalho** para ele. Corrigir o número de um condomínio no cadastro, ou arrastar o pino dele um quarteirão, **muda o destino de todos os pedidos vivos que apontam para ali** — cada um ganha uma versão nova do movimento, os roteiros ficam desatualizados e aquelas paradas travam até serem ajustadas. Só **renomear o apelido** não faz nada (é rótulo, não lugar). Entenda em [Editar um endereço salvo depois](../orcamentos/enderecos.md#editar-endereco-salvo).
 {% endhint %}
 
-**O que você precisa fazer:** ajustar **cada** roteiro que ficou desatualizado. Se a distância mudou muito, vale reavaliar o galpão de origem e refazer o frete antes.
+**O que você precisa fazer:** ajustar **cada** roteiro que ficou desatualizado. Se a distância mudou muito, confira se os [galpões da rota](galpoes-da-rota.md#alcance) ainda alcançam o endereço novo e refaça o frete antes.
 
 ### Mudar quem leva ou de onde sai {#mudar-quem-leva}
 
-Passou a **retirar na loja**? Trocou o **galpão de origem**? Uma venda virou locação e surgiu uma **retirada** que não existia?
+Passou a **retirar na loja**? Uma venda virou locação e surgiu uma **retirada** que não existia?
 
 * O movimento é **refeito** — e pode até **surgir um movimento novo** (a retirada que passou a existir).
-* **Trocar o galpão de origem mexe no estoque nos dois lados:** o material é **liberado no galpão antigo** e **reservado no novo**. Sem isso, faltaria material no lugar errado e sobraria no certo.
-* No chip do roteiro, a troca de galpão aparece como motivo **responsabilidade** — é a mesma família ("quem faz e de onde sai"), e é o único caso dessa família que chega a virar chip. Quando muda *quem se desloca* (a sua equipe leva × o cliente vem buscar), o movimento da equipe deixa de existir ou nasce outro no lugar: não sobra parada para exibir o chip.
+* Quando muda *quem se desloca* (a sua equipe leva × o cliente vem buscar), o movimento da equipe deixa de existir ou nasce outro no lugar: não sobra parada para exibir o chip.
 
-**O que você precisa fazer:** conferir se o roteiro ainda passa no galpão novo. Todo galpão de que um movimento precisa tem de estar na **rota do roteiro** (galpão-base + apoios) — se o galpão novo não estiver lá, **acrescente-o à rota**; só se isso não fizer sentido para a viagem é que o movimento sai para outro roteiro. Veja [Um pedido pode somar o estoque de vários galpões](../orcamentos/movimentos-e-janelas.md#varios-galpoes).
+{% hint style="info" %}
+**De onde o material sai não se muda no pedido.** O pedido não escolhe galpão: quem decide é o roteiro. Para uma entrega sair de outro galpão, edite o roteiro e troque os [galpões da rota](galpoes-da-rota.md). Veja [O pedido não escolhe galpão](../orcamentos/pedido-sem-galpao.md).
+{% endhint %}
+
+**O que você precisa fazer:** ajustar o roteiro que ficou desatualizado. Se o movimento saiu dele, encaixe-o em outro roteiro.
 
 ### Mudar o valor, o desconto ou o frete {#mudar-o-frete}
 

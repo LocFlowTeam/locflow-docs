@@ -117,5 +117,5 @@ Dentro de cada pilha, a ordem é por **urgência**: o movimento com a **data pro
 * [Visão geral do painel](o-painel.md)
 * [Acompanhando seus roteiros](../logistica/acompanhando-roteiros.md)
 * [Visão geral da logística](../logistica/visao-geral.md)
-* [Movimentos, janelas e galpão de origem](../orcamentos/movimentos-e-janelas.md)
+* [Movimentos e janelas](../orcamentos/movimentos-e-janelas.md)
 * [A jornada de um pedido (Ver Logística)](../logistica/jornada-do-pedido.md)

@@ -1,11 +1,11 @@
 ---
 icon: calendar-clock
-description: Como o orçamento organiza a ida e a volta dos seus itens — quem leva e quem traz de volta, quando (as faixas de horário) e de qual galpão sai a carga.
+description: Como o orçamento organiza a ida e a volta dos seus itens — quem leva, quem traz de volta e quando (as faixas de horário). De qual galpão sai a carga, quem decide é o roteiro.
 ---
 
-# Movimentos, janelas e galpão de origem
+# Movimentos e janelas
 
-Quando você monta um orçamento, não basta dizer **o que** vai sair: o LocFlow também ajuda a definir **quando** os itens se movem e **de onde** eles saem. Essa parte do formulário são as seções **Saída do material** e **Retorno do material** — o "vai e volta" do pedido.
+Quando você monta um orçamento, não basta dizer **o que** vai sair: o LocFlow também ajuda a definir **quando** os itens se movem e **quem** os leva. Essa parte do formulário são as seções **Saída do material** e **Retorno do material** — o "vai e volta" do pedido.
 
 A boa notícia: você não precisa preencher tudo de uma vez. Dá para mandar a proposta com a data ainda em aberto e refinar depois. E o que muda entre **locação** e **venda** o sistema já cuida sozinho.
 
@@ -22,7 +22,7 @@ Um **movimento logístico** é cada deslocamento dos seus itens. O LocFlow descr
 Ou seja, todo movimento responde a três perguntas:
 
 - **Quem faz?** (a sua equipe leva e recolhe, ou o cliente vai até a loja)
-- **Para onde / de onde?** (o destino e o galpão de origem)
+- **Para onde?** (o destino — de qual galpão sai é decidido no [roteiro](pedido-sem-galpao.md))
 - **Quando?** (a data e a faixa de horário)
 
 ### Locação tem duas pontas; venda tem uma
@@ -46,7 +46,7 @@ Cada seção começa com uma pergunta de duas respostas:
 | **Saída do material** | **Quem leva o material?** | **Equipe entrega** · **Cliente retira** |
 | **Retorno do material** *(só locação)* | **Quem traz de volta?** | **Equipe recolhe** · **Cliente devolve** |
 
-- **Equipe entrega / Equipe recolhe:** seus itens saem do galpão e vão até o cliente — ou voltam de lá. É o movimento "com deslocamento": você diz **para onde levar** (ou **de onde recolher**) e **quando**.
+- **Equipe entrega / Equipe recolhe:** seus itens vão até o cliente — ou voltam de lá. É o movimento "com deslocamento": você diz **para onde levar** (ou **de onde recolher**) e **quando** — não de qual galpão, que é [decisão do roteiro](pedido-sem-galpao.md).
 - **Cliente retira / Cliente devolve:** o cliente vem até você, na **loja** — o seu ponto de atendimento, vinculado a um galpão (veja [Lojas](../estoque/lojas.md)). Aqui não há endereço de destino: basta dizer **em qual loja** (*Onde o cliente retira?* / *Onde o cliente devolve?*) e **em que data**.
 
 {% hint style="info" %}
@@ -130,7 +130,7 @@ Vale saber: **é daqui que sai o bloqueio de estoque**. O LocFlow não olha as d
 | **Retirada ou devolução na loja** pelo cliente | Vale o **dia inteiro** — não há hora garantida |
 | Movimento [**a definir**](#a-definir) | Ainda não abre nem fecha nada: sem as duas pontas agendadas, a política não calcula o bloqueio, e o pedido só pode ser reservado depois que você agendar o que falta |
 
-Sobre esse período o Motor de Estoque ainda soma a **folga** configurada. Por isso, escolher a faixa com cuidado não é burocracia: **quanto mais justa a faixa, mais apertado (e mais rentável) o bloqueio**. Uma recolha marcada para "terça, das 8h às 12h" libera o item na terça à tarde; a mesma recolha das 14h às 18h, só à noite. Já a devolução do cliente na loja, na terça, trava a terça inteira — na loja não há hora garantida.
+Sobre esse período as Regras de estoque ainda somam a **folga** configurada. Por isso, escolher a faixa com cuidado não é burocracia: **quanto mais justa a faixa, mais apertado (e mais rentável) o bloqueio**. Uma recolha marcada para "terça, das 8h às 12h" libera o item na terça à tarde; a mesma recolha das 14h às 18h, só à noite. Já a devolução do cliente na loja, na terça, trava a terça inteira — na loja não há hora garantida.
 
 {% hint style="warning" %}
 **As datas precisam fazer sentido entre si.** O material tem de sair **antes** de o evento começar e voltar **depois** de ele terminar. Se você agendar um recolhimento antes do fim do evento, o LocFlow avisa e pede correção — não deixa passar. Entenda a regra em [Duração, cobrança e bloqueio de uso](duracao-e-bloqueio.md#a-regra-que-o-locflow-cobra-de-voce).
@@ -166,98 +166,58 @@ Em outras palavras: você pode mandar o orçamento para o cliente **sem** a data
 **Para quem está começando:** não trave seu orçamento esperando o cliente decidir a data. Deixe a data em aberto, envie a proposta e preencha quando ele confirmar. O prazo só aperta no fechamento.
 {% endhint %}
 
-## O galpão de origem (de onde sai a carga) {#galpao-de-origem}
+## De onde sai o material {#de-onde-sai}
 
-Toda saída pela equipe parte de **algum galpão**. No LocFlow, quem **sugere** a origem é o sistema: o galpão que tem o material do pedido e, entre iguais, o **mais perto do cliente**. Quem vende não precisa decidir logística para salvar a proposta.
+O orçamento **não escolhe galpão**. Ele responde se a empresa consegue atender o pedido nas datas pedidas; de **qual galpão** o material sai é decidido depois, por quem monta o [roteiro](../logistica/galpoes-da-rota.md).
 
-Onde essa escolha aparece depende de quantos galpões você tem e de como a sua organização configurou a **Seleção de origens**, no Motor de Estoque:
+### Um pedido pode contar com o estoque de vários galpões {#varios-galpoes}
 
-| Situação | O que você vê na Saída do material |
-| --- | --- |
-| **Um galpão só** | Nada a escolher: ele é a origem. |
-| **Vários galpões, seleção Manual** *(o padrão)* | O bloco **Sai de** aparece no pedido, com o galpão sugerido, o **Trocar** e os galpões de apoio — a escolha final é sua. |
-| **Vários galpões, seleção Automática** | O sistema escolhe a saída e completa a rota com os galpões que alcançam o endereço do cliente; o bloco fica guardado em **Operação avançada**, no fim da seção. |
+Ao conferir a disponibilidade, o LocFlow olha o estoque da **empresa**, não o de um galpão só. Um pedido de 200 com 180 num galpão e 20 noutro é atendido — e o roteiro passa nos dois para carregar.
 
-Um erro de galpão sempre abre o bloco, onde quer que ele esteja — ninguém corrige o que está escondido. Veja a configuração em [Motores operacionais](../configuracoes/motores-operacionais.md#motor-de-estoque).
-
-### Um pedido pode somar o estoque de vários galpões {#varios-galpoes}
-
-Ao conferir se há material para o pedido, o carrinho soma **o que a sua empresa tem**, não o que está num galpão só. Um pedido de 200 com 180 no galpão A e 20 no B é atendido — a conta é a mesma que você faz de cabeça: *"eu tenho isso?"*. As exceções são de propósito: quando o **cliente retira na loja**, conta o que está ao alcance daquela loja — o estoque dela ou, se ela não guarda estoque, o do galpão que a abastece (é lá que ele vai buscar); com a **Seleção de origens Automática**, só entram os galpões cujo raio alcança o cliente; e, depois que o pedido é **ganho**, a conta passa a olhar a rota de origens que ficou gravada para ele (veja abaixo).
-
-Quando o pedido é **ganho**, o LocFlow decide de onde sai cada parte e grava essa rota de origens: o galpão principal e, se for preciso, os **galpões de apoio** por onde a viagem passa para completar a carga. De onde sai o material é assunto da **operação**, não da venda.
-
-Isso chega ao [planejamento do roteiro](../logistica/planejando-o-roteiro.md) do jeito natural: o roteiro tem um **galpão-base** (de onde a equipe sai e para onde volta) e pode ter **galpões de apoio** no caminho. A regra é uma só:
-
-> **Todo galpão de que um movimento precisa tem de estar na rota do roteiro** (base + apoios).
-
-Se faltar algum, o app diz exatamente qual: *"O movimento precisa do galpão X, que não está na rota do roteiro (base + apoios). Adicione o galpão à rota ou remova o movimento."* — e você resolve acrescentando o galpão à rota, sem precisar quebrar o roteiro em dois.
+Quando seus galpões **conferem o raio de entrega**, a conta fica mais justa: um pedido com entrega conta só com os galpões que **alcançam o endereço** dele. Cem cadeiras no Norte e cem no Sul não viram 200 para um cliente que só o Norte alcança. Quando o **cliente retira na loja**, conta o que está ao alcance daquela loja — o estoque dela ou, se ela não guarda estoque, o do galpão que a abastece. Os avisos do orçamento, a regra para quem não confere o raio e o que muda com o bloqueio de estoque ligado ou desligado estão em [O pedido não escolhe galpão](pedido-sem-galpao.md).
 
 {% hint style="info" %}
-**Como isso fica na rua.** A equipe sai do galpão-base já carregada, para num galpão de apoio para pegar o que falta e segue para as entregas. Em cada parada de galpão o motorista **registra o que carregou ali** — é assim que o estoque de cada galpão baixa pelo que de fato saiu de lá, e não por estimativa.
+**Como isso fica na rua.** No planejamento, o roteiro declara de quais galpões sai e onde descarrega na volta; ao salvar, o LocFlow confere o estoque de cada um e reparte a carga. Em cada galpão, o motorista registra o que carregou ali — e é por isso que o estoque de cada galpão baixa pelo que de fato saiu dele. Veja [Galpões da rota](../logistica/galpoes-da-rota.md) e [Carga e descarga nos galpões](../logistica/carga-e-descarga-nos-galpoes.md).
 {% endhint %}
-
-### Os estados de disponibilidade
-
-Com o bloco da origem à vista, cada galpão aparece com um indicador do que o sistema sabe sobre ele em relação ao destino:
-
-| O que você vê | O que significa |
-| --- | --- |
-| **Cobertura não avaliada** | Ainda não deu para medir — falta o destino ou a localização dele. O botão **Avaliar cobertura** faz a conta. |
-| **Dentro da área de atendimento** | O galpão **cobre** aquele destino — a distância está dentro do raio que você cadastrou para ele. No galpão escolhido, aparece como **Cobre o destino**. |
-| **Fora do raio de atendimento** | O destino está **mais longe** do que o raio do galpão. **Não bloqueia**: o app avisa — *"Este galpão está fora do raio de atendimento do destino. Você pode seguir assim mesmo."* |
-
-{% hint style="info" %}
-Antes de informar o destino, o bloco espera: *"Informe o destino para avaliar a cobertura dos galpões."* Quando o endereço já tem a localização, a cobertura do galpão escolhido é conferida sem custo; o **Avaliar cobertura** mede a distância de cada galpão até o destino e ordena a lista **pelo mais próximo**.
-{% endhint %}
-
-Com a origem fora da tela (um galpão só, ou a seleção Automática), o aviso aparece junto do endereço — por exemplo: *"O endereço está fora do raio de atendimento do galpão Central. Ajuste em Operação avançada ou confirme mesmo assim."*
-
-### Quando nenhum galpão alcança
-
-Se, depois de avaliar, **nenhum** dos seus galpões cobre o destino, o LocFlow diz — *"Nenhum galpão cobre este destino. Confira o endereço acima, ou ajuste o raio de atendimento em Estoque › Galpões."* — e mesmo assim deixa você escolher a origem em **Trocar**: ele avisa, não trava. Confira primeiro o endereço (talvez o pino esteja fora do lugar) e, se ele estiver certo, reveja o raio dos galpões em [Galpões e disponibilidade](../estoque/galpoes-e-disponibilidade.md).
 
 {% hint style="warning" %}
-**Avaliar a cobertura consome créditos.** O cálculo usa o mapa; por isso o app pergunta antes, mostrando até quantos créditos a avaliação pode consumir. Avaliar é opcional: sem ela nada trava, e a cobertura do galpão escolhido continua sendo conferida pela localização que o endereço já tem.
+**Ainda usa o aplicativo antigo?** O galpão que ele deixa escolher no orçamento é ignorado — o pedido é salvo sem galpão. Atualize o aplicativo pela loja do seu celular.
 {% endhint %}
 
-### Reavaliar quando algo muda
+## O recolhimento no mesmo endereço (locação)
 
-Se você mexer no destino depois de avaliar — trocar o endereço ou arrastar o pino —, a lista fica desatualizada e o botão vira **Reavaliar cobertura**. O galpão escolhido **não é desmarcado** por sair do raio: o app avisa, e a decisão continua sua. Se a origem tinha sido escolhida pelo sistema, ele pode trocá-la pela mais adequada ao endereço novo; se foi você quem escolheu (pelo **Trocar**), ela fica.
+Na locação, o recolhimento costuma ser no **mesmo lugar** da entrega. Por isso, quando a sua equipe entrega **e** recolhe, o **Retorno do material** já vem com **"Mesmo endereço da entrega"** ligado: o endereço não aparece de novo, e você só define **quando recolher**.
 
-## Espelhar o trajeto no retorno (locação) {#espelhar}
-
-Na locação, o retorno costuma sair do **mesmo lugar** da entrega. Para não fazer você digitar tudo de novo, o **Retorno do material** **espelha** a entrega por padrão: aparece a linha **Volta pelo mesmo trajeto, invertido** — do endereço da entrega de volta ao galpão — e você só define **quando recolher**.
-
-- **Editar** abre o trajeto do retorno, para você mudar o endereço de recolha (**De onde recolher?**) ou o galpão para onde a carga volta.
-- **Voltar a espelhar** desfaz a diferença e volta ao mesmo trajeto da entrega.
+Desligue a opção quando o recolhimento for em outro lugar: o retorno ganha um endereço próprio, que começa como uma cópia do endereço da entrega, só para este pedido.
 
 {% hint style="info" %}
-Se o cliente **retira na loja** (não há entrega pela equipe), não existe trajeto para espelhar — a recolha com deslocamento pede destino e galpão próprios.
+Se o cliente **retira na loja** (não há entrega pela equipe), não há o que acompanhar: o recolhimento pela equipe pede o endereço direto.
 {% endhint %}
 
 ## Por porte: como cada operação usa esta seção
 
 | Seu perfil | Como aproveitar |
 | --- | --- |
-| **Autônomo / pequeno** | Um galpão, datas em aberto até o cliente confirmar, faixa pelo horário comercial. O sistema escolhe o galpão e a faixa por você. |
+| **Autônomo / pequeno** | Um galpão, datas em aberto até o cliente confirmar, faixa pelo horário comercial. O sistema escolhe a faixa por você. |
 | **Médio** | Vários galpões com raios bem cadastrados, períodos do dia (Manhã/Tarde) para padronizar as faixas, e o *Já está combinado com o cliente?* respondido para o roteiro confiar nos horários. |
-| **Grande** | A origem conferida no bloco **Sai de** (ou entregue à seleção automática), faixas personalizadas para casos especiais e a folga mínima protegendo a operação de janelas apertadas em escala. |
+| **Grande** | O orçamento promete com os galpões que alcançam cada endereço, e o roteiro escolhe de onde sai; faixas personalizadas para casos especiais e a folga mínima protegendo a operação de janelas apertadas em escala. |
 
 ## Situações reais
 
-**"Vendi um lote de cadeiras usadas."** Orçamento de **venda**: só há a **Saída do material**. Escolha o destino e a data; o galpão de saída o sistema sugere. Sem retorno — o item sai em definitivo.
+**"Vendi um lote de cadeiras usadas."** Orçamento de **venda**: só há a **Saída do material**. Escolha o destino e a data — de qual galpão sai fica para o roteiro. Sem retorno — o item sai em definitivo.
 
 **"Aluguel de palco, o cliente busca e devolve na loja."** Em **Quem leva o material?**, escolha **Cliente retira** — o retorno já vira **Cliente devolve**. Some o endereço de destino dos dois lados; você só informa a loja e as datas de retirada e devolução.
 
-**"Entrega e retirada no mesmo endereço."** Deixe o retorno **espelhar** a entrega (o padrão na locação). Mexa só no **quando recolher**.
+**"Entrega e recolhimento no mesmo endereço."** Deixe **"Mesmo endereço da entrega"** ligado (o padrão na locação). Mexa só no **quando recolher**.
 
 **"O cliente ainda não decidiu a data."** Não escolha a data dos movimentos — eles ficam **a definir**. Envie o orçamento; defina as datas antes de **reservar** (locação) ou **vender** (venda).
 
-**"O endereço ficou longe e nenhum galpão atende."** Confira o pino do destino. Se estiver certo, talvez seja o caso de ampliar o raio de um galpão em [Galpões e disponibilidade](../estoque/galpoes-e-disponibilidade.md) — enquanto isso, o app avisa, mas deixa seguir.
+**"O endereço ficou longe e nenhum galpão atende."** Confira o ponto do endereço no mapa. Se estiver certo, talvez seja o caso de ampliar o raio de um galpão — veja [O pedido não escolhe galpão](pedido-sem-galpao.md#como-a-tela-avisa).
 
 ## Próximo passo
 
 - [Criando um orçamento](criando-um-orcamento.md) — os movimentos no contexto do orçamento inteiro.
+- [O pedido não escolhe galpão](pedido-sem-galpao.md) — a promessa com os galpões que alcançam o endereço.
 - [Galpões e disponibilidade](../estoque/galpoes-e-disponibilidade.md) — cadastrar raio e endereço dos seus galpões.
 - [Horários e sazonalidades](../configuracoes/horarios-e-sazonalidades.md) — montar o horário comercial e os períodos do dia.
 - [Visão geral da logística](../logistica/visao-geral.md) — o que acontece com os movimentos depois do pedido fechado.

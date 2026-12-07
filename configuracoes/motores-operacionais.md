@@ -30,7 +30,7 @@ flowchart TB
     HUB --> OPER[Regras de operação<br/>configuração única]
     CALC --> FRT[Motor de Frete]
     CALC --> ORC[Motor de Orçamento]
-    OPER --> EST[Motor de Estoque]
+    OPER --> EST[Regras de estoque]
     OPER --> LOG[Motor de Logística]
     OPER --> OPO[Operação do Orçamento]
     OPER --> OPF[Operação do Frete]
@@ -84,7 +84,7 @@ Não confunda: o **valor mínimo** é versionado e fica neste motor. Já **taxa 
 
 São os motores **operacionais**: configuração única, editada direto na tela. Cada ajuste **salva sozinho** e vale na hora — não há botão de salvar nem versão para publicar.
 
-### Motor de Estoque {#motor-de-estoque}
+### Regras de estoque {#motor-de-estoque}
 
 Define **quando os itens ficam reservados** ao cliente — ou seja, por quanto tempo um item fica indisponível quando entra num orçamento. É o que impede alugar o mesmo item para dois clientes no mesmo período. A tela tem quatro seções: **Reserva do item**, **Preparo do material**, **Disponibilidade** e, no plano Pro, **Giro e manutenção**.
 
@@ -118,16 +118,7 @@ Esse motor tem uma página dedicada, porque ele se cruza com a forma como você 
 
 Na seção **Disponibilidade** ficam as **regras de disponibilidade da casa** — a chave "Bloquear orçamento sem estoque", o teto de overbooking e o termo de responsabilidade. Veja [Galpões e disponibilidade](../estoque/galpoes-e-disponibilidade.md#bloquear-ou-permitir-orcamento-sem-estoque).
 
-**Seleção de origens.** <a id="selecao-de-origens"></a> Também na seção **Disponibilidade**, decide **quem monta a lista de galpões** de onde o material de um pedido pode sair:
-
-| Opção | O que acontece |
-| --- | --- |
-| **Manual** *(padrão)* | O sistema **sugere** a saída — quem tem o material do pedido e, entre iguais, o galpão mais perto do cliente — e ela aparece no pedido, com os galpões de apoio, para você **trocar** se quiser. O raio de atendimento do galpão aparece só como **aviso**: nunca descarta a sua escolha. |
-| **Automática** | O sistema **escolhe** a saída e completa a rota com os galpões cujo **raio de atendimento alcança o endereço do cliente**; a escolha da origem passa a ficar em **Operação avançada**, no pedido. O galpão de saída continua em primeiro lugar, mesmo fora do raio. Não consome créditos. |
-
-{% hint style="warning" %}
-**Ligar a Automática reduz a disponibilidade que você enxerga — de propósito.** Passa a contar só o estoque que tem como chegar ao cliente: pedidos que hoje fecham somando material de um galpão distante demais **deixam de fechar**. Por isso o app pede confirmação (*"Selecionar origens automaticamente?"*). Voltar para a Manual é direto.
-{% endhint %}
+Ainda na seção **Disponibilidade**, **"Cobertura de entrega dos galpões"** mostra quantos galpões conferem o raio (ex.: *"2 de 3 galpões conferem o raio"*) e diz quando vale o estoque da empresa inteira: só quando **nenhum** galpão confere. Quando uns conferem e outros não, aparece também **"Locais que contam nas entregas"** — **Todos os locais** (padrão) ou **Só os galpões que conferem o raio e alcançam o endereço**. Sem crédito para localizar o endereço (ou se o mapa não responder), a distância não é conferida: os galpões que conferem o raio contam como se alcançassem o endereço, e os outros seguem essa mesma regra — entram em **Todos os locais** e ficam de fora em **Só os galpões que conferem o raio**. Veja [O pedido não escolhe galpão](../orcamentos/pedido-sem-galpao.md#quem-nao-confere-o-raio).
 
 **Giro e manutenção** *(plano Pro)*. <a id="giro-e-manutencao"></a> Aparece para quem tem o plano Pro e a permissão de disponibilidade avançada. Trata dos itens em **manutenção leve** — aptos a ir direto de um evento para outro, com um aviso:
 
@@ -345,19 +336,19 @@ Alguns recursos de motor podem estar disponíveis apenas em um **plano superior*
 
 * **"Meus orçamentos saem com frete errado."** Confira o **Motor de Frete**: lembre que os valores valem **por viagem** (cada movimento, ida e volta), não pelo orçamento inteiro. Use o **Simulador** para testar antes de publicar.
 * **"A equipe começou a preparar um pedido que ainda não foi cobrado."** Em **Motor de Logística › Início da logística**, ligue **"Exigir fatura antes"**.
-* **"O mesmo item foi reservado para dois clientes."** Revise o **Motor de Estoque**: provavelmente está no **mínimo justo**, sem folga nenhuma entre uma locação e a próxima. Passe para **Com folga** e informe quanto tempo a sua operação costuma precisar depois que o material volta.
+* **"O mesmo item foi reservado para dois clientes."** Revise as **Regras de estoque**: provavelmente estão no **mínimo justo**, sem folga nenhuma entre uma locação e a próxima. Passe para **Com folga** e informe quanto tempo a sua operação costuma precisar depois que o material volta.
 * **"A equipe carregou 8 cadeiras onde o roteiro previa 10, e ninguém soube por quê."** Em **Motor de Logística › No galpão**, deixe **Carga diferente do planejado** em **Com motivo**: a diferença passa a vir explicada. Quer que a rua não improvise? Escolha **Bloquear**.
 * **"O roteiro sempre termina mais tarde do que o previsto."** Ajuste o **Tempo médio por parada** em **Agendamento e roteiro** — a estimativa da duração passa a contar o tempo que a equipe gasta em cada parada.
 * **"Só quero reservar quando o cliente pagar o sinal."** Em **Operação da Cobrança › Gatilho da reserva**, escolha **Exigir sinal pago**: o orçamento fica pré-reservado esperando, e o pagamento do sinal reserva sozinho.
 * **"O cliente devolveu uma mesa quebrada."** Com **Avaria na devolução** em **Cobrança avulsa**, o conferente cobra o valor de reposição ali mesmo, na triagem da conferência.
-* **"O pedido fechou com material de um galpão a 200 km."** Em **Motor de Estoque › Disponibilidade**, avalie a **Seleção de origens Automática**: só entram galpões cujo raio alcança o cliente — sabendo que a disponibilidade que você enxerga diminui.
+* **"Prometi ao cliente material de um galpão a 200 km, que não chega lá."** No cadastro de cada galpão, ligue **Sempre avaliar cobertura de entrega nos orçamentos**: a promessa passa a contar só os galpões cujo raio alcança o endereço do cliente — sabendo que a disponibilidade que você enxerga diminui. Veja [O pedido não escolhe galpão](../orcamentos/pedido-sem-galpao.md#conferir-o-raio).
 * **"Quero que fretes altos passem por mim antes de fechar."** Em **Operação do Frete**, escolha **Aprovar acima de um valor** e defina o limite.
 * **"Um cliente pagou a mais e não sei o que fazer com o troco."** O **Operação da Cobrança** já decide o padrão (crédito ou dinheiro) e avisa a equipe.
 * **"Descobri o mesmo cliente cadastrado duas vezes, com o histórico partido."** Em **Operação de Contatos**, ligue **Telefone identifica o contato**: da próxima vez, quem digitar aquele celular é avisado na hora. As duplicatas que já existem continuam lá — a regra não mexe no passado.
 
 ## Próximo passo {#proximo-passo}
 
-* [Duração, cobrança e bloqueio de uso](../orcamentos/duracao-e-bloqueio.md) — o Motor de Estoque em detalhe.
+* [Duração, cobrança e bloqueio de uso](../orcamentos/duracao-e-bloqueio.md) — as Regras de estoque em detalhe.
 * [Valores: acréscimos, frete e descontos](../orcamentos/valores.md) — onde o Motor de Frete aparece no orçamento.
 * [Aprovação de orçamentos](../orcamentos/aprovacao.md) — o que acontece quando a Operação do Frete trava um pedido.
 * [Frete por fornecedor: o detentor da política](motor-de-frete-detentor.md) — como cada fornecedor de frete tem a sua própria política de aprovação.

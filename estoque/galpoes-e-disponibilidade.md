@@ -14,7 +14,8 @@ O cadastro é guiado e simples:
 - **Nome** — como sua equipe chama o galpão (ex.: "Galpão Nordeste").
 - **Localização** — informe o CEP e o LocFlow completa o endereço; você confirma ou ajusta o pino no mapa.
 - **Tipo de local** — Comercial, Industrial ou Rural.
-- **Raio máximo de atendimento** — a distância máxima, a partir do galpão, para as entregas (ex.: 1,2 km). É a cobertura daquela base.
+- **Raio máximo de atendimento** — a distância máxima, a partir do galpão, para as entregas (ex.: 1,2 km).
+- **Cobertura** — o interruptor **"Sempre avaliar cobertura de entrega nos orçamentos"**, que já vem ligado. Com ele, o estoque deste galpão só conta nos orçamentos para entregas dentro do raio. Veja [abaixo](#cobertura-de-entrega).
 - **Fuso horário** — preenchido automaticamente pelas coordenadas do endereço.
 
 {% hint style="info" %}
@@ -28,6 +29,23 @@ O endereço vira a **origem das rotas** e o raio define até onde você atende. 
 {% hint style="success" %}
 **Por que isso te faz faturar mais:** com galpão e raio definidos, o LocFlow já sabe de onde sai a entrega e até onde compensa atender. Você cota frete na hora, não promete entrega fora do alcance e organiza as rotas a partir do ponto certo — menos viagem perdida, mais pedido fechado.
 {% endhint %}
+
+## Cobertura de entrega: o galpão confere o raio {#cobertura-de-entrega}
+
+Com o interruptor **"Sempre avaliar cobertura de entrega nos orçamentos"** ligado, o galpão **confere o raio**: num pedido com entrega pela equipe, o estoque dele só conta se o endereço do cliente estiver dentro do raio de atendimento. É o que impede o orçamento de prometer cadeiras que estão num galpão que não chega até o cliente.
+
+> Se o Norte tem 100 e o Sul tem 100, mas só o Norte chega ao cliente, o pedido pode ter no máximo 100.
+
+E o pedido **não fica preso a um galpão**: um pedido que mais de um galpão alcança pode sair de qualquer um deles — o sistema reserva do grupo, e o roteiro escolhe de onde sai.
+
+| Situação | O que vale |
+| --- | --- |
+| **Algum galpão confere o raio** | Cada pedido com entrega conta só com os galpões que alcançam o endereço dele. |
+| **Nenhum galpão confere** | Todo pedido conta com o **estoque da empresa inteira**. Nenhum endereço é localizado para isso. |
+| **Alguns conferem, outros não** | Vale a regra que você escolher em **Regras de estoque › "Locais que contam nas entregas"**: **Todos os locais** (padrão) ou **Só os galpões que conferem o raio e alcançam o endereço**. |
+| **Loja** | Não entrega: o estoque dela conta só para a retirada no balcão. |
+
+Para conferir, o LocFlow usa o ponto do endereço no mapa; um endereço salvo sem ponto é localizado automaticamente, por 1 crédito. Os avisos que o orçamento mostra, e o que muda com o bloqueio de estoque ligado ou desligado, estão em [O pedido não escolhe galpão](../orcamentos/pedido-sem-galpao.md).
 
 ## Bloqueio de estoque: o coração da disponibilidade
 
@@ -51,7 +69,7 @@ flowchart LR
 
 ### A política: quanta folga somar
 
-No Motor de Estoque (em Ajustes > Motores) você escolhe **uma política**, que vale para a operação inteira. São **duas** opções, e a única diferença entre elas é a folga:
+Em **Regras de estoque** (em Ajustes > Motores, ou no menu do Estoque) você escolhe **uma política**, que vale para a operação inteira. São **duas** opções, e a única diferença entre elas é a folga:
 
 | Política | Quando o item fica reservado | Indicada para |
 | --- | --- | --- |
@@ -89,10 +107,12 @@ Isso é proteção, não burocracia: cada aviso desses representa um pedido que 
 
 ## Bloquear (ou permitir) orçamento sem estoque {#bloquear-ou-permitir-orcamento-sem-estoque}
 
-No mesmo Motor de Estoque existe uma chave que decide **o que acontece quando falta item para fechar um pedido**: **"Bloquear orçamento sem estoque"**.
+Nas mesmas Regras de estoque existe uma chave que decide **o que acontece quando falta item para fechar um pedido**: **"Bloquear orçamento sem estoque"**.
 
 - **Ligada (padrão):** o LocFlow **não deixa fechar** um orçamento se algum item não tem estoque disponível na janela de bloqueio. É a regra da casa "não aluga o que não tem" — segura, recomendada para a maioria.
 - **Desligada:** você **permite** fechar mesmo sem estoque cheio — mas de forma **controlada**, não ilimitada.
+
+A chave vale para **orçamentos e reservas**. No roteiro, a falta de material nos galpões da rota **só avisa**, com a chave ligada ou desligada. Veja [Galpões da rota](../logistica/galpoes-da-rota.md#ao-salvar).
 
 {% hint style="warning" %}
 **Desligar cobra um termo de responsabilidade.** Com a chave desligada, o app passa a pedir, no fechamento do pedido, que você **assuma explicitamente** o compromisso de suprir o que falta. Não é uma formalidade: é o momento em que você declara que consegue comprar, sublocar ou remanejar o material a tempo. Se não consegue, o lugar de resolver isso é antes — mantendo a chave ligada.
@@ -136,7 +156,7 @@ O resultado: a Maria fecha os dois pedidos **com tranquilidade** ou sabe, na hor
 
 O bloqueio protege você **na hora de fechar** o pedido. Para ver o que existe no galpão agora e o que estará livre numa data futura, use o [Painel de Estoque](painel.md): ele abre no **agora** (o que está na prateleira, pronto para sair) e, quando você escolhe um período, mostra a **previsão** — com os pedidos que seguram cada item, do dia da entrega até o dia em que o item fica livre de novo (o retorno mais o tempo de preparo).
 
-Veja [O estoque de agora e a previsão](posicao-e-previsao.md).
+Veja [O estoque de agora e a previsão](posicao-e-previsao.md). Para ver o que cada galpão vai ter depois dos roteiros em aberto — e o que a empresa já prometeu sem galpão —, veja [Estoque por galpão e previsão pelos roteiros](estoque-por-galpao.md).
 
 ## Próximo passo
 

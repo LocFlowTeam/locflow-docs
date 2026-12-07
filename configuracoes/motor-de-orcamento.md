@@ -75,7 +75,7 @@ O texto de ajuda da tela:
 {% endhint %}
 
 {% hint style="warning" %}
-**Validade e estoque andam juntos.** Enquanto a proposta está dentro da validade, qualquer pré-reserva de itens vale; depois de vencer, os itens deixam de ficar segurados. **Se** a sua operação usa a etapa de pré-reserva é decisão da [Pré-reserva](#pre-reserva), logo abaixo; **por quanto tempo**, em volta do uso, o item fica bloqueado é decisão do **Motor de Estoque** — veja [Duração, cobrança e bloqueio de uso](../orcamentos/duracao-e-bloqueio.md).
+**Validade e estoque andam juntos.** Enquanto a proposta está dentro da validade, qualquer pré-reserva de itens vale; depois de vencer, os itens deixam de ficar segurados. **Se** a sua operação usa a etapa de pré-reserva é decisão da [Pré-reserva](#pre-reserva), logo abaixo; **por quanto tempo**, em volta do uso, o item fica bloqueado é decisão das **Regras de estoque** — veja [Duração, cobrança e bloqueio de uso](../orcamentos/duracao-e-bloqueio.md).
 {% endhint %}
 
 Informe um número **inteiro de dias maior que zero**.

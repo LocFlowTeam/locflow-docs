@@ -43,11 +43,12 @@ Os termos que você vê pelo sistema, explicados em uma linha. Bateu dúvida em 
 | **Movimento logístico** | Cada deslocamento dos seus itens: a **entrega** (saída) e, na locação, a **retirada** (retorno). |
 | **Forma de operação** | Como sua locadora opera: **Só loja** (o cliente retira e devolve na loja), **Só rota** (sua equipe entrega e recolhe) ou **Mista**. Define o padrão dos movimentos no orçamento e oculta do menu o que você não usa — sem bloquear (a exceção abre em "Operação avançada"). Configurada no [Motor de Logística](../configuracoes/motores-operacionais.md#motor-de-logistica). |
 | **Janela** | A data + a faixa de horário em que um movimento deve acontecer. |
-| **Galpão de origem** | De onde a carga **sai** para aquele movimento — o LocFlow ranqueia seus galpões por proximidade do destino. |
-| **Raio (máximo) de atendimento** | A distância máxima, a partir do galpão, que ele cobre; um destino fora do raio fica indisponível para aquele galpão. |
+| **Galpões da rota** | De onde um roteiro **sai**, onde ele **carrega** e onde **descarrega** na volta. É o roteiro — não o orçamento — que diz de qual galpão o material sai. Veja [Galpões da rota](../logistica/galpoes-da-rota.md). |
+| **Prometido sem galpão** | O material que a empresa já prometeu a pedidos ganhos que ainda não têm roteiro. Está no reservado da visão **Empresa**, mas ainda não saiu de nenhum galpão em particular. Veja [Estoque por galpão](../estoque/estoque-por-galpao.md#prometido-sem-galpao). |
+| **Raio (máximo) de atendimento** | A distância máxima, a partir do galpão, que ele cobre. Quando o galpão **confere o raio** de entrega, o estoque dele só conta para os pedidos cujo endereço fica dentro desse raio. Veja [O pedido não escolhe galpão](../orcamentos/pedido-sem-galpao.md#a-promessa). |
 | **Intervalo mínimo logístico** | O tempo de folga que sua operação precisa entre os movimentos; o LocFlow recua o início da janela por ele e avisa quando a janela fica apertada. |
 
-→ Detalhes em [Movimentos, janelas e galpão de origem](../orcamentos/movimentos-e-janelas.md).
+→ Detalhes em [Movimentos e janelas](../orcamentos/movimentos-e-janelas.md).
 
 ## Duração e bloqueio (locação) {#duracao-bloqueio}
 
@@ -57,11 +58,11 @@ Os termos que você vê pelo sistema, explicados em uma linha. Bateu dúvida em 
 | **Multiplicador de cobrança** | O número que multiplica o valor dos itens conforme o período de cobrança (ex.: ×3). |
 | **Operação** | O vai e volta real do material: da hora em que ele **sai** do galpão até a hora em que **volta**. É a base do bloqueio. |
 | **Janela de bloqueio de uso** | O período em que o item fica reservado a um cliente e indisponível para os outros: a **operação mais a folga**. |
-| **Política de bloqueio** | A escolha, no Motor de Estoque, entre **Mínimo justo** (sem folga) e **Com folga** (recomendada). Só decide a folga — a base é sempre a operação. |
+| **Política de bloqueio** | A escolha, em Regras de estoque, entre **Mínimo justo** (sem folga) e **Com folga** (recomendada). Só decide a folga — a base é sempre a operação. |
 | **Folga de equipe** | Minutos extras de bloqueio quando **você** entrega e recolhe; cobre trânsito e imprevisto de rota. Padrão: 60 min de cada lado. |
 | **Folga de cliente** | Minutos extras de bloqueio quando **o cliente** retira e devolve na loja; cobre o cliente que atrasa ou remarca. |
 | **Preparo** | O tempo de conferência, limpeza e manutenção **depois** que o item volta, antes de contar como disponível de novo. |
-| **Liberação** | Quando o item volta a contar como disponível: o retorno **mais** o preparo. Na previsão do estoque, o período de cada reserva vai da entrega até a liberação — veja [Quem está segurando](../estoque/posicao-e-previsao.md#quem-esta-segurando). |
+| **Liberação** | Quando o item volta a contar como disponível: o retorno **mais** o preparo. Na previsão do estoque, o período de cada reserva vai da entrega até a liberação — veja [Quem segura](../estoque/posicao-e-previsao.md#quem-esta-segurando). |
 
 {% hint style="info" %}
 Regra que o sistema cobra: **o bloqueio cobre a operação, e a operação cobre o evento**. Se um orçamento sair disso, o LocFlow avisa e pede correção antes de seguir.

@@ -115,18 +115,28 @@ Definir a classe ajuda no passo seguinte: o app consegue avaliar se a carga **ca
 
 No mapa, cada pino é um **movimento** (uma entrega ou uma retirada) esperando para ser roteirizado. Aqui você escolhe **quais** vão nesta viagem:
 
-* **Toque nos pinos** para adicionar paradas à rota.
-* O **Galpão de saída** é de onde a equipe sai e para onde volta. Você o escolhe em **Escolher** / **Trocar**; enquanto não escolher, o **primeiro** movimento adicionado define a saída. Trocar a saída não desfaz a seleção: o que era saída vira coleta, e vice-versa.
-* **Movimentos de outros galpões também entram.** Se o material de um pedido está em outro galpão, a rota passa lá para **coletar** antes de seguir para os clientes — e o app avisa: *"A rota ganhou uma coleta — A rota vai passar em (galpão) para coletar o material."* Uma rota passa por até **10 galpões de coleta** além do de saída; acima disso, o movimento fica de fora (*"Rota de coleta cheia"*).
+* **Toque nos pinos** para adicionar paradas à rota. Os movimentos podem ser de galpões diferentes: de onde a rota sai você escolhe no bloco **[Galpões da rota](#galpoes-da-rota)**, neste mesmo momento.
 * Use o **filtro de data** (Hoje, Amanhã, 7 dias, Período ou Tudo) para ver no mapa só o que cai no dia que você está planejando.
-* Use o **laço** para cercar uma área no mapa e adicionar de uma vez todos os movimentos ali dentro — inclusive os de outros galpões, que entram como coleta, até o limite da rota.
+* Use o **laço** para cercar uma área no mapa e adicionar de uma vez todos os movimentos ali dentro.
 * Pontos no mesmo endereço aparecem agrupados — toque para adicionar ou remover cada um.
 
 {% hint style="info" %}
-**Cada galpão a mais é uma parada de coleta**: ela consome tempo da janela e ocupa o baú desde o começo da rota. Confira o trajeto antes de gastar créditos com otimização. Na execução, a passagem pelo galpão de apoio é registrada à parte — veja [Coletar em outro galpão no caminho](execucao-em-campo.md#galpao-de-apoio).
+**Cada galpão a mais é uma parada da rota**: ela consome tempo da janela e ocupa o baú desde o começo da rota. Confira o trajeto antes de gastar créditos com otimização. Na execução, a carga em cada galpão é registrada à parte — veja [Carregar em outro galpão no caminho](execucao-em-campo.md#galpao-de-apoio).
 {% endhint %}
 
-No topo deste momento ficam as duas âncoras do roteiro — a **Data do roteiro** e o **Galpão de saída** — e, logo abaixo, o painel que confere se **a carga cabe** no veículo (veja [mais abaixo](#a-carga-cabe-no-veiculo)). Cada movimento selecionado vira um **card** com o orçamento, o endereço e a sua **carga**. A carga aparece resumida (ex.: *"7 itens"*), e ao tocar na **setinha** o card **expande o detalhe item a item** — produto/kit, miniatura e quantidade. Você também vê a carga no **detalhe do movimento** (ao tocar/passar o mouse no pino) **antes** de incluí-lo.
+A **Data do roteiro** fica no cabeçalho, ao lado do veículo e de quem vai. No alto deste momento ficam o bloco **[Galpões da rota](#galpoes-da-rota)** e, logo abaixo, o painel que confere se **a carga cabe** no veículo (veja [mais abaixo](#a-carga-cabe-no-veiculo)). Cada movimento selecionado vira um **card** com o orçamento, o endereço e a sua **carga**. A carga aparece resumida (ex.: *"7 itens"*), e ao tocar na **setinha** o card **expande o detalhe item a item** — produto/kit, miniatura e quantidade. Você também vê a carga no **detalhe do movimento** (ao tocar/passar o mouse no pino) **antes** de incluí-lo.
+
+#### Galpões da rota {#galpoes-da-rota}
+
+O pedido não diz de qual galpão sai — quem diz é o roteiro. O bloco **Galpões da rota** fica sempre à vista, no alto deste momento, com três linhas:
+
+* **Sai de** — o galpão de onde a equipe parte (**Trocar**). O roteiro novo já vem com o seu ponto de partida.
+* **Carrega em** — os galpões onde a equipe pega o material, cada um com quanto sai dali (**Mudar**).
+* **Descarrega em** — onde desce o que a equipe recolhe, e onde a viagem termina (**Mudar**).
+
+No mapa, os galpões aparecem como quadrados, com o nome e o que fazem na rota (*"Central · sai e carrega"*). Toque num deles para ver o que muda ao usá-lo e pô-lo na rota.
+
+O sistema reparte a carga entre os galpões, conferindo o estoque de cada um, e a linha logo abaixo do bloco diz se ela fecha. Em **Ver carga da rota** você vê o que sai de cada galpão e o que volta para cada um, e muda só o que for exceção: uma quantidade, **Mudar de galpão** ou **Dividir entre dois galpões**. Se faltar material, a linha diz o que e sugere o galpão que resolve. Tudo isso, em detalhe, em [Galpões da rota](galpoes-da-rota.md).
 
 Quando a carga estiver montada, toque em **Ordenar a rota** para avançar.
 
@@ -143,7 +153,7 @@ A rota aparece como uma **linha do tempo**, no jeito de um app de mapas: começa
 Com base nisso, a linha do tempo projeta a carga **planejada**: a **carga de saída** no galpão (tudo que será entregue), o **saldo a bordo após** cada parada e a **carga de retorno** no fim. Esses números são uma **estimativa do planejamento** (por isso o rótulo *planejado*) — o saldo **real** é o que a execução registra parada a parada.
 
 {% hint style="info" %}
-**Um roteiro pode passar em mais de um galpão.** Ele tem um **galpão de saída** (a base: de onde a equipe sai e para onde volta) e pode ter **galpões de apoio** no caminho, para completar a carga. A regra é: **todo galpão de que um movimento precisa tem de estar na rota** (base + apoios). Ao adicionar um movimento de outro galpão, o app já inclui a coleta e avisa. Se mesmo assim faltar algum — por exemplo, depois de uma mudança no pedido —, o app diz qual (*"O movimento precisa do galpão X, que não está na rota do roteiro"*), e basta **acrescentar o galpão à rota**, sem quebrar o roteiro em dois. Entenda como o sistema escolhe as origens em [Movimentos, janelas e galpão de origem](../orcamentos/movimentos-e-janelas.md#varios-galpoes).
+**Um roteiro pode passar em mais de um galpão.** Ele parte de um galpão, pode carregar em outros antes dos clientes e descarregar em outro na volta — e a viagem da equipe termina no último galpão de descarga. Na linha do tempo, cada galpão aparece com o que a equipe faz ali — **"Carrega N"** ou **"Descarrega N"** —, com os nós **SAI DE**, **CARREGA EM**, **DESCARREGA EM** e **FIM DA VIAGEM**; o **Retorno** ao galpão de partida continua no fim, porque a distância e o tempo contam a volta do veículo. Veja [Galpões da rota](galpoes-da-rota.md#chegada).
 {% endhint %}
 
 #### Endereços sem ponto no mapa
@@ -203,7 +213,7 @@ Quando termina, o resultado **aparece na própria tela dos movimentos**: as para
 Se alguma parada **não couber** no tempo, nas janelas ou na **capacidade** do veículo, o app avisa (*"X parada(s) não couberam"*) logo na sequência e a deixa ao final da lista, para você decidir o que fazer.
 
 {% hint style="warning" %}
-A otimização inteligente **cobra por parada** (1 crédito por parada), mais o traçado, quando ligado. Antes de cobrar, o app mostra **quanto pode custar e o seu saldo atual**, e você só paga depois de confirmar.
+A otimização inteligente **cobra por parada** (1 crédito por parada), mais o traçado, quando ligado. Antes de cobrar, o app mostra **quanto pode custar e o seu saldo atual**, e você só paga depois de confirmar. Com **3 galpões diferentes ou mais** na rota, a estimativa mostra também as **passagens pelos galpões** — 1 crédito cada; veja [Otimizar a ordem dos galpões](galpoes-da-rota.md#otimizar).
 {% endhint %}
 
 {% hint style="success" %}
