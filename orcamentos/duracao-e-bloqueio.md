@@ -57,7 +57,7 @@ A **janela de bloqueio de uso** é o período em que os itens ficam reservados *
 O cartão nasce **retraído**: uma faixa com o intervalo — por exemplo, *12/09/2026 → 15/09/2026* — e de onde ele vem (*política do estoque* ou *ajuste manual*), com o botão **Ajustar**. Você quase nunca precisa mexer: os campos já vêm **calculados pela política da sua locadora**. Aberto, são quatro — **A partir de** / **Até** (datas) e **Hora de início** / **Hora de fim** (opcionais). Sem horário, vale o dia inteiro.
 
 {% hint style="info" %}
-O **?** da própria tela resume assim (e mostra a política atual, com um atalho para o Motor de Estoque para quem pode ajustá-la):
+O **?** da própria tela resume assim (e mostra a política atual, com um atalho para as Regras de estoque para quem pode ajustá-la):
 
 > O período em que os itens ficam destinados ao uso exclusivo deste cliente — quando o uso começa a contar e quando termina. Não é o bloqueio total do estoque: sobre esta base, o estoque ainda soma o tempo de preparo para o material ficar disponível de novo.
 >
@@ -98,7 +98,7 @@ Voltar ao galpão não é o mesmo que estar pronto para sair de novo. Depois do 
 Em **Regras de estoque** existe um campo de **tempo de preparo**, em minutos, e ele tem efeito real no cálculo. Funciona como um **piso**: vale para os produtos que não têm um tempo de manutenção próprio cadastrado (quando o produto tem o seu, o dele vence). Enquanto o preparo corre, o item ainda **não conta como disponível** — é isso que faz a data em que ele "reaparece" na previsão ser um pouco depois do retorno físico.
 
 {% hint style="info" %}
-Quer ver esse efeito na prática? Na previsão do estoque, em **Quem está segurando**, o período de cada pedido vai da entrega até a **liberação** — o retorno mais o preparo. Veja [O estoque de agora e a previsão](../estoque/posicao-e-previsao.md#quem-esta-segurando).
+Quer ver esse efeito na prática? Na previsão do estoque, em **Quem segura**, o período de cada pedido vai da entrega até a **liberação** — o retorno mais o preparo. Veja [O estoque de agora e a previsão](../estoque/posicao-e-previsao.md#quem-esta-segurando).
 {% endhint %}
 
 ## Política de bloqueio {#politica-de-bloqueio}

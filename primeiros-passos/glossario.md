@@ -62,7 +62,7 @@ Os termos que você vê pelo sistema, explicados em uma linha. Bateu dúvida em 
 | **Folga de equipe** | Minutos extras de bloqueio quando **você** entrega e recolhe; cobre trânsito e imprevisto de rota. Padrão: 60 min de cada lado. |
 | **Folga de cliente** | Minutos extras de bloqueio quando **o cliente** retira e devolve na loja; cobre o cliente que atrasa ou remarca. |
 | **Preparo** | O tempo de conferência, limpeza e manutenção **depois** que o item volta, antes de contar como disponível de novo. |
-| **Liberação** | Quando o item volta a contar como disponível: o retorno **mais** o preparo. Na previsão do estoque, o período de cada reserva vai da entrega até a liberação — veja [Quem está segurando](../estoque/posicao-e-previsao.md#quem-esta-segurando). |
+| **Liberação** | Quando o item volta a contar como disponível: o retorno **mais** o preparo. Na previsão do estoque, o período de cada reserva vai da entrega até a liberação — veja [Quem segura](../estoque/posicao-e-previsao.md#quem-esta-segurando). |
 
 {% hint style="info" %}
 Regra que o sistema cobra: **o bloqueio cobre a operação, e a operação cobre o evento**. Se um orçamento sair disso, o LocFlow avisa e pede correção antes de seguir.

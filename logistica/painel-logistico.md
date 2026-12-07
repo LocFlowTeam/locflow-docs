@@ -42,9 +42,9 @@ Todos os recortes moram num botão só, **Filtros**. O número no botão diz **q
 | --- | --- |
 | **Período** | **Hoje**, **Amanhã**, **7 dias**, **Período** (você escolhe as datas) ou **Tudo**. |
 | **Mundo da operação** | **Na rota** (nós levamos), **Na loja** (o cliente vem à loja) ou **Tudo** (os dois mundos). |
-| **Tipo** | Entregas ou retiradas. No mundo da loja, as palavras mudam para **Retiradas** e **Devoluções**. |
+| **Tipo** | **Entregas** ou **Recolhimentos** (o que a equipe vai buscar no cliente). No mundo da loja, as palavras mudam para **Retiradas** e **Devoluções** — "retirada" é sempre o cliente que retira na loja. |
 | **Estado** | Livres, em roteiro, em execução ou concluídos. Na loja: **A atender** ou **Concluídos**. |
-| **Loja ou base** | Uma ou mais lojas e galpões de saída que aparecem no recorte. |
+| **Loja ou base** | Uma ou mais lojas e galpões de saída que aparecem no recorte. O pedido que já está num roteiro conta no galpão do roteiro; o que ainda não tem roteiro aparece como **Galpão a definir**, opção que nunca some do filtro. |
 | **Procedência** | O que é da sua estrutura × o que está com a [Rede de Parceiros](../parcerias/visao-geral.md) — e de quais parceiros. Só aparece para quem vê os acordos de parceria. |
 
 {% hint style="info" %}
@@ -86,27 +86,24 @@ Além da cor:
 
 ## O Mapa <a id="mapa"></a>
 
-O Mapa mostra onde cada entrega e cada retirada do recorte precisa acontecer. Aqui o pino é um **círculo**, e cada parte dele diz uma coisa só:
+O Mapa mostra onde cada entrega e cada recolhimento do recorte precisa acontecer. Ele fala a **mesma língua** do mapa de [planejar um roteiro](planejando-o-roteiro.md) e do mapa da lista de roteiros — só o tamanho dos marcadores muda:
 
-| Parte do pino | O que diz |
+| Parte do marcador | O que diz |
 | --- | --- |
-| **Preenchimento** | **De quem é o trabalho:** branco = da sua equipe; **magenta** = está com a Rede de Parceiros (quem leva é o parceiro). |
-| **Seta** | **O que acontece:** ↗ o material sai; ↙ o material volta. |
-| **Anel** | **O estado:** cinza = livre (pode entrar num roteiro); roxo = em roteiro ou em execução; roxo grosso = selecionado para planejar. |
-| **Esmaecido** | O que **já aconteceu**. |
+| **Forma** | **O que é:** círculo = pedido de cliente; quadrado = galpão ou loja. |
+| **Preenchimento** | **O sentido:** cheio = entrega; vazado = recolhimento. |
+| **Anel por fora** | Escuro = selecionado para planejar; vermelho = atrasado. |
+| **Selo no canto** | **"!"** = atrasado; **"R"** = pedido da Rede de Parceiros (quem leva é o parceiro). O concluído fica cinza, com o visto. |
 
-* O **galpão de saída** é o marcador roxo. O cliente que vem **à loja** não vira pino próprio: ele aparece no **marcador azul da loja**, que cresce com o que está pendente lá.
-* No computador, **passar o mouse** num pino mostra um relance; **tocar** (ou clicar) abre a [ficha do movimento](#ficha-do-movimento).
-* Quando vários movimentos ficam um em cima do outro, o mapa mostra um pino com o **número**: tocar nele **aproxima** até separá-los — e, se eles dividem o mesmo endereço, abre a lista para você escolher qual ver.
+* A legenda completa fica no próprio mapa, em **Camadas › Como ler o mapa**.
+* **Tocar num galpão** abre uma folha com o nome, quantas viagens saem dele no recorte e **Abrir o galpão**. Dois galpões no mesmo endereço aparecem na mesma folha, cada um com o seu **Abrir**. O cliente que vem **à loja** não vira marcador próprio: ele aparece no **quadrado da loja**.
+* No computador, **passar o mouse** num marcador mostra um relance; **tocar** (ou clicar) abre a [ficha do movimento](#ficha-do-movimento).
+* Quando vários marcadores ficam um em cima do outro, o mapa mostra o **número** do que há embaixo: tocar nele **aproxima** até separá-los — e, se eles dividem o mesmo endereço, abre a lista para você escolher qual ver. Sobre um galpão e uma loja no mesmo endereço, o número diz o que há ali (*"1 galpão e 1 loja neste local"*).
 * O **laço** (ferramenta do canto do mapa; no computador, tecla **S**) cerca uma região e seleciona de uma vez o que pode ser planejado. A seleção anterior pode ser desfeita pelo aviso.
-* As **camadas** escondem entregas, retiradas, o que já está em roteiro ou as lojas — só do desenho; os números do topo continuam os mesmos.
+* As **camadas** — **Entregas**, **Recolhimentos**, **Já em roteiro** e **Lojas e galpões** — escondem só do desenho; os números do topo continuam os mesmos.
 
 {% hint style="info" %}
 **Endereço sem ponto no mapa não some.** Ele é contado numa tarja no topo do mapa, que lista quais são — listar é de graça. **Resolver** a localização usa o mapa por trás do app e consome **1 crédito por endereço novo** (endereços já resolvidos não custam nada). Dá para resolver um por vez ou todos de uma vez, sempre com o custo na tela antes de você aceitar. Endereço sem CEP, rua ou cidade não ganha o botão: resolvê-lo gastaria crédito sem achar nada. Veja [Minha assinatura e créditos](../configuracoes/assinatura-e-creditos.md).
-{% endhint %}
-
-{% hint style="warning" %}
-**Não confunda com o mapa do planejamento.** Quando você [planeja um roteiro](planejando-o-roteiro.md), o pino é numerado e a cor diz a **ordem da parada** — o mesmo azul que no Painel é "a loja", lá é "parada 1". São duas linguagens, de propósito, e elas não dividem a mesma tela.
 {% endhint %}
 
 ## Mês e Dia <a id="mes-e-dia"></a>

@@ -132,9 +132,9 @@ Pronto para partir, o app mostra a **carga a carregar** (o consolidado das entre
 A saída usa o GPS. Se você registrar **longe do galpão** (fora do raio) ou com localização simulada, o app pede para **confirmar o motivo** antes de prosseguir — fica no histórico da operação.
 {% endhint %}
 
-### Coletar em outro galpão no caminho <a id="galpao-de-apoio"></a>
+### Carregar em outro galpão no caminho <a id="galpao-de-apoio"></a>
 
-Quando o roteiro leva material de **mais de um galpão**, a passagem pelo galpão de apoio é uma **parada própria**, antes dos clientes: **Carregar em (galpão)**. O motorista confere item a item o que está subindo no veículo e toca em **Registrar carga em (galpão)** — com a mesma checagem de localização da saída (longe do galpão, o app pede o motivo). É esse registro que **baixa o estoque do galpão certo**. Se não houver nada a carregar ali, dá para seguir com **Continuar sem carregar aqui**.
+Quando o roteiro carrega em **mais de um galpão**, a passagem por cada outro galpão de carga é uma **parada própria**, antes dos clientes que dependem dele: **Carregar em (galpão)**. O motorista confere item a item o que está subindo no veículo e toca em **Confirmar carga e sair** — um toque só registra a carga e a saída, com a mesma checagem de localização da saída (longe do galpão, o app pede o motivo). É esse registro que **baixa o estoque do galpão certo**. Se não houver nada a carregar ali, dá para seguir com **Continuar sem carregar aqui**. O passo a passo está em [Carga e descarga nos galpões](carga-e-descarga-nos-galpoes.md#no-caminho).
 
 E se a quantidade carregada **não bater com a planejada**? Quem decide é a sua operação, em **Ajustes › Motores › Logística › No galpão** (*Carga diferente do planejado*):
 
